@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidrostática &amp; Gases — Aula completa | Estática · Pascal · Arquimedes · Gases Perfeitos</title>
+<meta name="description" content="Aula completa e aprofundada de Estática do Ponto Material, Princípio de Pascal, Princípio de Arquimedes e Gases Perfeitos, para vestibulares concorridos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&amp;family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PALETA — derivada das próprias canetas do caderno
+   papel creme · caneta azul · caneta vermelha · caneta verde
+   marca-texto laranja (o "Hidro." da capa)
+   ============================================================ */
+:root{
+  --paper:#FBF7F0;
+  --paper-2:#F4EEE3;
+  --paper-3:#EDE5D6;
+  --ink:#15202B;
+  --ink-soft:#4E5B69;
+  --ink-faint:#7A8794;
+  --blue:#1D4E7C;
+  --blue-deep:#12385C;
+  --red:#B03A3A;
+  --green:#2C7A5B;
+  --marker:#EF9A21;
+  --marker-wash:rgba(239,154,33,.30);
+  --rule:#DCD2C2;
+  --rule-soft:#E7DFD1;
+  --shadow:0 1px 2px rgba(21,32,43,.04),0 8px 24px -12px rgba(21,32,43,.16);
+  --shadow-lg:0 2px 4px rgba(21,32,43,.05),0 22px 48px -20px rgba(21,32,43,.28);
+  --r:14px;
+  --maxw:1120px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Consolas,"Courier New",monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17.5px;line-height:1.72;
+  font-weight:400;letter-spacing:.001em;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Barra de progresso de leitura ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--blue) 0%,var(--marker) 65%,var(--red) 100%);
+  transition:width .12s linear}
+
+/* ---------- Navegação fixa ---------- */
+nav{position:sticky;top:0;z-index:100;background:rgba(251,247,240,.92);
+  backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);
+  border-bottom:1px solid var(--rule)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:.55rem 1.25rem;
+  display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.nav-brand{font-family:var(--serif);font-weight:900;font-size:1.02rem;letter-spacing:-.02em;
+  color:var(--blue-deep);white-space:nowrap;text-decoration:none}
+.nav-brand em{font-style:normal;background:var(--marker-wash);
+  box-shadow:inset 0 -.42em 0 var(--marker-wash);padding:0 .12em}
+.nav-links{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+.nav-links a{font-size:.79rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink-soft);text-decoration:none;padding:.42rem .62rem;border-radius:7px;
+  transition:background .18s,color .18s;white-space:nowrap}
+.nav-links a:hover{background:var(--paper-3);color:var(--blue-deep)}
+.nav-links a.active{color:var(--red);background:rgba(176,58,58,.08)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+section{padding:4.5rem 0 1rem}
+section:first-of-type{padding-top:2.5rem}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:4.2rem 0 3.2rem;border-bottom:1px solid var(--rule);
+  background:
+    linear-gradient(180deg,rgba(29,78,124,.05),transparent 55%),
+    repeating-linear-gradient(180deg,transparent 0,transparent 33px,var(--rule-soft) 33px,var(--rule-soft) 34px);
+}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:1.1rem}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.5rem,7.2vw,4.6rem);
+  line-height:.98;letter-spacing:-.035em;margin:0 0 1.1rem;color:var(--blue-deep)}
+.hero h1 .hl{background:linear-gradient(180deg,transparent 58%,var(--marker-wash) 58%,var(--marker-wash) 94%,transparent 94%)}
+.hero .sub{font-size:1.14rem;max-width:62ch;color:var(--ink-soft);margin:0 0 2rem;line-height:1.68}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--rule);
+  border-radius:100px;padding:.44rem .95rem;font-size:.85rem;font-weight:600;color:var(--blue-deep);
+  text-decoration:none;box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.chip b{font-family:var(--mono);font-size:.72rem;color:var(--red);font-weight:700}
+
+/* ---------- Títulos ---------- */
+.sec-head{margin-bottom:2rem;padding-bottom:1.1rem;border-bottom:2px solid var(--ink)}
+.sec-num{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.2em;
+  color:var(--red);text-transform:uppercase;display:block;margin-bottom:.5rem}
+h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.85rem,4.4vw,2.85rem);
+  line-height:1.04;letter-spacing:-.028em;margin:0;color:var(--blue-deep)}
+.sec-lead{font-size:1.06rem;color:var(--ink-soft);max-width:70ch;margin:1rem 0 0}
+h3{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1.22;letter-spacing:-.018em;
+  margin:2.6rem 0 .85rem;color:var(--blue)}
+h3::before{content:"";display:inline-block;width:.42rem;height:.42rem;background:var(--marker);
+  border-radius:2px;margin-right:.6rem;vertical-align:.28em}
+h4{font-family:var(--sans);font-weight:700;font-size:1.03rem;letter-spacing:.005em;
+  margin:1.7rem 0 .55rem;color:var(--ink)}
+p{margin:0 0 1.05rem}
+ul,ol{margin:0 0 1.1rem;padding-left:1.35rem}
+li{margin-bottom:.5rem}
+li::marker{color:var(--blue)}
+strong{font-weight:700;color:var(--ink)}
+em.hl{font-style:normal;background:var(--marker-wash);padding:.06em .22em;border-radius:3px;font-weight:600}
+a{color:var(--blue)}
+
+/* ---------- Fórmulas ---------- */
+.f{font-family:var(--mono);font-weight:500;font-size:.94em;color:var(--red);
+  background:rgba(176,58,58,.07);padding:.1em .38em;border-radius:5px;white-space:nowrap}
+.fb{font-family:var(--mono);font-weight:700;font-size:1.16rem;color:var(--red);
+  text-align:center;background:#fff;border:1.5px solid rgba(176,58,58,.32);
+  border-radius:var(--r);padding:1.05rem 1rem;margin:1.3rem 0;box-shadow:var(--shadow);
+  overflow-x:auto}
+.fb .lbl{display:block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:.5rem}
+.fb .sm{display:block;font-size:.8rem;color:var(--ink-soft);font-family:var(--sans);
+  font-weight:500;margin-top:.55rem}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+  margin:0 .22em;line-height:1.25}
+.frac .num{border-bottom:1.6px solid currentColor;padding:0 .34em .06em}
+.frac .den{padding:.06em .34em 0}
+
+/* ---------- Caixas ---------- */
+.box{border-radius:var(--r);padding:1.25rem 1.4rem;margin:1.4rem 0;border:1px solid var(--rule);
+  background:#fff;box-shadow:var(--shadow)}
+.box>:last-child{margin-bottom:0}
+.box .tag{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.68rem;
+  font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.6rem}
+.box .tag::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
+.b-comp{background:linear-gradient(180deg,rgba(29,78,124,.055),rgba(29,78,124,.02));
+  border-color:rgba(29,78,124,.24)}
+.b-comp .tag{color:var(--blue)}
+.b-trap{background:linear-gradient(180deg,rgba(176,58,58,.06),rgba(176,58,58,.02));
+  border-color:rgba(176,58,58,.28)}
+.b-trap .tag{color:var(--red)}
+.b-prova{background:linear-gradient(180deg,rgba(239,154,33,.12),rgba(239,154,33,.04));
+  border-color:rgba(239,154,33,.42)}
+.b-prova .tag{color:#B87113}
+.b-key{background:linear-gradient(180deg,rgba(44,122,91,.07),rgba(44,122,91,.02));
+  border-color:rgba(44,122,91,.28)}
+.b-key .tag{color:var(--green)}
+.b-note{background:var(--paper-2);border-style:dashed}
+.b-note .tag{color:var(--ink-faint)}
+
+/* ---------- Exercício resolvido ---------- */
+.ex{border:1px solid var(--rule);border-radius:var(--r);background:#fff;margin:1.5rem 0;
+  overflow:hidden;box-shadow:var(--shadow)}
+.ex-h{background:var(--blue-deep);color:#F3EFE7;padding:.75rem 1.25rem;
+  display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.ex-h .n{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.16em;
+  color:var(--marker)}
+.ex-h .t{font-weight:600;font-size:.95rem}
+.ex-b{padding:1.2rem 1.35rem}
+.ex-b>:last-child{margin-bottom:0}
+.ex-sol{border-top:1px dashed var(--rule);margin-top:1rem;padding-top:1rem}
+.ex-sol .step{display:flex;gap:.8rem;margin-bottom:.9rem;align-items:flex-start}
+.ex-sol .step .k{flex:0 0 auto;font-family:var(--mono);font-size:.7rem;font-weight:700;
+  background:var(--paper-3);color:var(--blue-deep);border-radius:5px;padding:.18rem .45rem;
+  margin-top:.25rem}
+.ex-sol .step .v{flex:1;min-width:0}
+.ex-sol .step .v>:last-child{margin-bottom:0}
+.ans{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.95rem;
+  color:#fff;background:var(--green);padding:.34rem .8rem;border-radius:7px;margin-top:.3rem}
+
+/* ---------- Tabelas ---------- */
+.tw{overflow-x:auto;margin:1.4rem 0;border:1px solid var(--rule);border-radius:var(--r);
+  background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
+th{background:var(--paper-3);text-align:left;padding:.72rem .95rem;font-weight:700;font-size:.78rem;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--blue-deep);
+  border-bottom:1.5px solid var(--rule)}
+td{padding:.68rem .95rem;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(244,238,227,.5)}
+td .f{white-space:nowrap}
+
+/* ---------- Esquema em texto ---------- */
+.scheme{font-family:var(--mono);font-size:.86rem;line-height:1.75;background:var(--blue-deep);
+  color:#E8E2D6;border-radius:var(--r);padding:1.25rem 1.4rem;margin:1.4rem 0;overflow-x:auto;
+  white-space:pre;box-shadow:var(--shadow)}
+.scheme .a{color:var(--marker)}
+.scheme .b{color:#93C5E8}
+.scheme .c{color:#8FD9B6}
+
+/* ---------- Figuras SVG ---------- */
+figure{margin:1.6rem 0;background:#fff;border:1px solid var(--rule);border-radius:var(--r);
+  padding:1.3rem 1.1rem 1rem;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto;max-width:100%}
+figcaption{font-size:.83rem;color:var(--ink-soft);text-align:center;margin-top:.85rem;
+  padding-top:.7rem;border-top:1px solid var(--rule-soft);line-height:1.55}
+
+/* ---------- Vídeos ---------- */
+.vids{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));margin:1.3rem 0}
+.vid{display:flex;gap:.9rem;align-items:flex-start;text-decoration:none;background:#fff;
+  border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:11px;
+  padding:.95rem 1.05rem;box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s,border-left-color .16s}
+.vid:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-left-color:var(--marker)}
+.vid .play{flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:var(--red);
+  display:grid;place-items:center;margin-top:.1rem}
+.vid .play svg{width:13px;height:13px;fill:#fff}
+.vid .tx{flex:1;min-width:0}
+.vid .tt{display:block;font-weight:700;font-size:.93rem;color:var(--ink);line-height:1.32;
+  margin-bottom:.22rem}
+.vid .ch{display:block;font-family:var(--mono);font-size:.71rem;color:var(--ink-faint);
+  letter-spacing:.04em}
+.vid .ds{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:.35rem;line-height:1.5}
+
+/* ---------- Checklist ---------- */
+.check{list-style:none;padding:0;margin:1.2rem 0;counter-reset:ck}
+.check li{counter-increment:ck;position:relative;padding:.62rem 0 .62rem 2.5rem;
+  border-bottom:1px dashed var(--rule);margin:0}
+.check li:last-child{border-bottom:none}
+.check li::before{content:counter(ck,decimal-leading-zero);position:absolute;left:0;top:.62rem;
+  font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--red);
+  background:rgba(176,58,58,.09);border-radius:5px;padding:.14rem .38rem}
+
+/* ---------- Cartões de fórmulas (revisão) ---------- */
+.grid2{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:1.4rem 0}
+.card{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--blue);
+  border-radius:var(--r);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.card h4{margin:0 0 .55rem;font-size:.94rem;color:var(--blue-deep)}
+.card .f,.card .fb{font-size:.92rem}
+.card ul{margin-bottom:0;padding-left:1.1rem;font-size:.9rem}
+.card--red{border-top-color:var(--red)}
+.card--green{border-top-color:var(--green)}
+.card--marker{border-top-color:var(--marker)}
+
+/* ---------- Rodapé ---------- */
+footer{margin-top:5rem;border-top:2px solid var(--ink);background:var(--paper-2);
+  padding:2.5rem 0 3rem;font-size:.88rem;color:var(--ink-soft)}
+footer .wrap>p{max-width:75ch}
+.totop{position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;width:44px;height:44px;border-radius:50%;
+  background:var(--blue-deep);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+  transform:translateY(8px)}
+.totop.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+.totop svg{width:17px;height:17px;stroke:#fff;stroke-width:2.4;fill:none}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:860px){
+  body{font-size:16.5px}
+  .nav-links{width:100%;margin-left:0;overflow-x:auto;padding-bottom:.2rem;flex-wrap:nowrap}
+  .nav-links a{font-size:.74rem;padding:.36rem .5rem}
+  section{padding:3.2rem 0 .6rem}
+  .hero{padding:2.8rem 0 2.4rem}
+  .box,.ex-b,figure{padding-left:1.05rem;padding-right:1.05rem}
+  .fb{font-size:1.02rem;padding:.9rem .75rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Impressão ---------- */
+@media print{
+  nav,#progress,.totop,.chips{display:none!important}
+  body{background:#fff;font-size:10.5pt;line-height:1.5}
+  .hero{background:none;border-bottom:1.5pt solid #000;padding:0 0 1rem}
+  section{padding:1.2rem 0;break-inside:auto}
+  h2,h3,h4{break-after:avoid}
+  .box,.ex,figure,.tw,.fb,.scheme{break-inside:avoid;box-shadow:none}
+  .scheme{background:#fff;color:#000;border:1pt solid #999}
+  .scheme .a,.scheme .b,.scheme .c{color:#000}
+  .ex-h{background:#eee;color:#000}
+  .vid{border-left-color:#000}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="nav-brand" href="#inicio"><em>Hidro.</em> &amp; Gases</a>
+    <div class="nav-links">
+      <a href="#mapa">Mapa</a>
+      <a href="#estatica">Estática</a>
+      <a href="#pascal">Pascal</a>
+      <a href="#arquimedes">Arquimedes</a>
+      <a href="#gases">Gases</a>
+      <a href="#revisao">Revisão</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="eyebrow">Física · 2º ano EM · Preparação para vestibulares concorridos</div>
+    <h1>Estática, Pascal,<br>Arquimedes e<br><span class="hl">Gases Perfeitos</span></h1>
+    <p class="sub">Quatro assuntos que parecem soltos e não são: todos os quatro se resolvem
+    com a mesma pergunta — <strong>quais forças (ou quais pressões) estão agindo, e o que
+    precisa se anular?</strong> Esta aula reconstrói cada um do zero, a partir das suas anotações
+    e das listas 05, 07 e 08, até o nível cobrado em FUVEST, UNICAMP, UNESP e ENEM.</p>
+    <div class="chips">
+      <a class="chip" href="#estatica"><b>01</b> Estática do ponto material</a>
+      <a class="chip" href="#pascal"><b>02</b> Princípio de Pascal</a>
+      <a class="chip" href="#arquimedes"><b>03</b> Princípio de Arquimedes</a>
+      <a class="chip" href="#gases"><b>04</b> Gases perfeitos</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== MAPA ============================== -->
+<section id="mapa">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="sec-num">Visão geral</span>
+    <h2>O mapa do bloco</h2>
+    <p class="sec-lead">Antes de qualquer fórmula: entenda <em class="hl">onde</em> cada assunto mora
+    dentro da Física e por que a ordem de estudo abaixo não é a mesma da sua lista.</p>
+  </div>
+
+  <h3>Onde a Estática nasce</h3>
+  <p>Sua primeira página de caderno abre exatamente com essa divisão. Ela é a espinha dorsal
+  de tudo:</p>
+
+  <div class="scheme"><span class="b">MECÂNICA</span> (estudo do movimento)
+   │
+   ├─ <span class="a">CINEMÁTICA</span> ──→ Descrição matemática do movimento
+   │                     "COMO se move" — posição, velocidade, aceleração
+   │                     Não pergunta a causa.
+   │
+   ├─ <span class="a">DINÂMICA</span> ─────→ Causas e consequências
+   │                     "POR QUE se move" — Leis de Newton, F = m·a
+   │
+   └─ <span class="a">ESTÁTICA</span> ─────→ <span class="c">Condições de equilíbrio</span>   ← nosso assunto
+                         "QUANDO a resultante é nula"</div>
+
+  <p>Repare numa sutileza que quase todo aluno perde: a Estática <strong>não é o estudo do
+  repouso</strong>. Ela é o estudo do <strong>equilíbrio</strong> — e equilíbrio inclui o repouso
+  <em>e</em> o movimento retilíneo uniforme. Essa distinção vale questão de prova, e você vai vê-la
+  cobrada várias vezes nesta aula.</p>
+
+  <h3>Por que esta ordem</h3>
+  <p>Sua lista pediu: gases, Pascal, Arquimedes, estática. Aqui a ordem foi invertida porque
+  cada assunto é <strong>ferramenta do seguinte</strong>:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Ordem</th><th>Assunto</th><th>O que ele entrega para o próximo</th></tr></thead>
+    <tbody>
+      <tr><td><b>1º</b></td><td>Estática do ponto material</td>
+        <td>A condição <span class="f">ΣF⃗ = 0⃗</span>. Sem ela você não fecha nenhum problema de
+        prensa hidráulica nem de flutuação.</td></tr>
+      <tr><td><b>2º</b></td><td>Princípio de Pascal</td>
+        <td>A ideia de que <strong>pressão se transmite</strong> e de que <strong>trabalho se
+        conserva</strong> — nada de energia de graça.</td></tr>
+      <tr><td><b>3º</b></td><td>Princípio de Arquimedes</td>
+        <td>O empuxo entra como <strong>mais uma força</strong> no <span class="f">ΣF⃗ = 0⃗</span>
+        do item 1. É estática aplicada a fluidos.</td></tr>
+      <tr><td><b>4º</b></td><td>Gases perfeitos</td>
+        <td>Fecha o bloco: agora a pressão deixa de ser só transmitida e passa a ser
+        <strong>calculada</strong> a partir do estado do gás.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-note">
+    <span class="tag">Sobre as fontes desta aula</span>
+    <p>Todo o conteúdo foi construído a partir das <strong>sete páginas de caderno</strong> que
+    você enviou e das <strong>listas 05 (Pascal), 07 (Arquimedes) e 08 (Estática)</strong> do
+    Prof. Fábio. Tudo o que for acrescentado de fora vem marcado como
+    <em class="hl">Complemento para melhor compreensão</em>, para você saber exatamente o que é
+    matéria dada e o que é reforço.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============================== ESTÁTICA ============================== -->
+<section id="estatica">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="sec-num">Assunto 01</span>
+    <h2>Estática do ponto material</h2>
+    <p class="sec-lead">A 1ª condição de equilíbrio, a álgebra de versores do seu caderno e os três
+    métodos de resolver qualquer questão de fios, polias e trações.</p>
+  </div>
+
+  <h3>1.1 · O que é "ponto material"</h3>
+  <p>Sua anotação define, dentro do balão azul:
+  <em class="hl">"quando as dimensões do corpo em estudo são desprezíveis"</em>. Essa frase precisa
+  de uma leitura cuidadosa, porque ela é <strong>relativa</strong>, não absoluta.</p>
+
+  <div class="box b-comp">
+    <span class="tag">Complemento para melhor compreensão</span>
+    <p>Desprezível <strong>em relação a quê?</strong> Em relação às distâncias e aos efeitos
+    envolvidos no fenômeno. Não existe corpo que seja "ponto material" por natureza — existe
+    <strong>situação</strong> em que tratá-lo como ponto não muda a resposta.</p>
+    <ul>
+      <li>Um semáforo pendurado por dois fios: as forças passam praticamente pelo mesmo ponto,
+      e ele não gira. <strong>Ponto material.</strong></li>
+      <li>Uma barra apoiada em duas colunas, com um peso fora do centro: agora <em>onde</em> a
+      força é aplicada muda tudo, porque o corpo pode <strong>girar</strong>. Aí é
+      <strong>corpo extenso</strong>, e você precisa da 2ª condição de equilíbrio (torque).</li>
+    </ul>
+    <p style="margin-bottom:0"><strong>Regra prática:</strong> se o enunciado permite empilhar
+    todas as forças na mesma origem sem perder informação, é ponto material.</p>
+  </div>
+
+  <h3>1.2 · A 1ª condição de equilíbrio</h3>
+  <p>Seu caderno traz o diagrama de um ponto sob quatro forças e, ao lado, a conclusão em caixa:</p>
+
+  <figure>
+    <svg viewBox="0 0 620 300" role="img" aria-label="Ponto material sujeito a quatro forças perpendiculares">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <line x1="60" y1="150" x2="560" y2="150" stroke="#DCD2C2" stroke-width="1" stroke-dasharray="5 5"/>
+      <line x1="310" y1="30" x2="310" y2="272" stroke="#DCD2C2" stroke-width="1" stroke-dasharray="5 5"/>
+      <ellipse cx="310" cy="150" rx="24" ry="30" fill="#fff" stroke="#12385C" stroke-width="2"/>
+      <g color="#B03A3A" stroke="#B03A3A" stroke-width="2.6" marker-end="url(#ar)">
+        <line x1="334" y1="150" x2="470" y2="150"/>
+        <line x1="310" y1="120" x2="310" y2="52"/>
+      </g>
+      <g color="#1D4E7C" stroke="#1D4E7C" stroke-width="2.6" marker-end="url(#ar)">
+        <line x1="286" y1="150" x2="160" y2="150"/>
+      </g>
+      <g color="#2C7A5B" stroke="#2C7A5B" stroke-width="2.6" marker-end="url(#ar)">
+        <line x1="310" y1="180" x2="310" y2="250"/>
+      </g>
+      <text x="482" y="156" font-family="JetBrains Mono,monospace" font-size="16" fill="#B03A3A" font-weight="700">F₁</text>
+      <text x="298" y="42" font-family="JetBrains Mono,monospace" font-size="16" fill="#B03A3A" font-weight="700">F₂</text>
+      <text x="128" y="156" font-family="JetBrains Mono,monospace" font-size="16" fill="#1D4E7C" font-weight="700">F₃</text>
+      <text x="298" y="272" font-family="JetBrains Mono,monospace" font-size="16" fill="#2C7A5B" font-weight="700">F₄</text>
+      <text x="330" y="132" font-family="Hanken Grotesk,sans-serif" font-size="12.5" fill="#7A8794">ponto material</text>
+    </svg>
+    <figcaption>O diagrama do caderno. Duas forças na horizontal (F₁ e F₃, opostas) e duas na
+    vertical (F₂ e F₄, opostas). O corpo só fica parado se cada par se cancelar
+    <strong>separadamente</strong>.</figcaption>
+  </figure>
+
+  <div class="scheme">Horizontal = F₁ + F₃  ─┐
+                       ├──→ <span class="a">Σ F⃗ = 0⃗</span>   (vetor nulo)
+Vertical   = F₂ + F₄  ─┘</div>
+
+  <div class="fb">
+    <span class="lbl">1ª condição de equilíbrio — ponto material</span>
+    ΣF⃗ = 0⃗ &nbsp;&nbsp;⟺&nbsp;&nbsp; ΣF<sub>x</sub> = 0 &nbsp;&nbsp;e&nbsp;&nbsp; ΣF<sub>y</sub> = 0
+    <span class="sm">A soma <strong>vetorial</strong> de todas as forças é o vetor nulo. Na prática:
+    projete tudo em dois eixos perpendiculares e zere cada eixo.</span>
+  </div>
+
+  <div class="box b-trap">
+    <span class="tag">Pegadinha nº 1 — a mais cobrada de todas</span>
+    <p><span class="f">ΣF⃗ = 0⃗</span> é <strong>vetor nulo</strong>, não é "soma dos módulos igual a
+    zero". Módulo é sempre um número positivo; somar módulos nunca dá zero. O que se anula são
+    as <strong>componentes</strong>.</p>
+    <p style="margin-bottom:0">Por isso seu caderno escreve <em class="hl">"→ vetor nulo"</em> com
+    a seta em cima do zero. Escreva assim na prova também: bancas como a FUVEST descontam
+    notação errada em questões discursivas.</p>
+  </div>
+
+  <h3>1.3 · Equilíbrio estático × equilíbrio dinâmico</h3>
+  <p>Na sua página do Princípio de Pascal aparece um raciocínio que, na verdade, é
+  <strong>puro conteúdo de estática</strong> e vale para o bloco inteiro:</p>
+
+  <div class="scheme">velocidade constante  →  <span class="b">a = 0</span>
+                       ↓
+                  F<sub>r</sub> = m · a
+                       ↓
+                  <span class="a">F<sub>r</sub> = 0</span>   →  "as forças se equilibram"</div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Tipo de equilíbrio</th><th>Velocidade</th><th>Aceleração</th><th>ΣF⃗</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Estático</strong></td><td>v = 0 (repouso)</td><td>a = 0</td><td>= 0⃗</td></tr>
+      <tr><td><strong>Dinâmico</strong></td><td>v = constante ≠ 0 (MRU)</td><td>a = 0</td><td>= 0⃗</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-prova">
+    <span class="tag">O que isso significa na prova</span>
+    <p style="margin-bottom:0">Sempre que o enunciado disser <strong>"velocidade constante"</strong>,
+    <strong>"velocidade muito baixa"</strong>, <strong>"sobe uniformemente"</strong>,
+    <strong>"em repouso"</strong> ou <strong>"em equilíbrio"</strong>, ele está te entregando
+    <span class="f">ΣF⃗ = 0⃗</span> de bandeja. Esse é o gatilho. Três das cinco questões da sua
+    Lista 08 usam exatamente essa frase.</p>
+  </div>
+
+  <h3>1.4 · Versores e expressões vetoriais</h3>
+  <p>Seu caderno define, no balão vermelho, o objetivo desse tópico:
+  <em class="hl">"escrever as características de um vetor em função de seus versores"</em>.
+  Vamos destrinchar isso com calma, porque é aqui que a estática vira álgebra — e álgebra
+  é muito mais segura que desenho.</p>
+
+  <h4>O que é um versor</h4>
+  <p><strong>Versor</strong> é um vetor de módulo exatamente <strong>1</strong>, usado apenas para
+  marcar uma <strong>direção e um sentido</strong>. Ele não carrega intensidade nenhuma: é uma
+  "seta-padrão".</p>
+
+  <ul>
+    <li><span class="f">î</span> — versor do eixo <strong>x</strong>, apontando para a direita.</li>
+    <li><span class="f">ĵ</span> — versor do eixo <strong>y</strong>, apontando para cima.</li>
+  </ul>
+
+  <p>Por isso o próprio caderno registra, na lista de módulos:
+  <span class="f">|î| = 1 u</span> e <span class="f">|ĵ| = 1 u</span>. Esses dois valores não são
+  "mais dois exercícios": eles são a <strong>definição</strong> de versor escrita em forma de conta.</p>
+
+  <div class="box b-comp">
+    <span class="tag">Complemento para melhor compreensão</span>
+    <p style="margin-bottom:0">Versor é <strong>adimensional</strong>. Quando você escreve
+    <span class="f">F⃗ = 2î − 2ĵ</span>, a unidade (N, u, kgf) está nos <strong>números</strong>,
+    nunca no î ou no ĵ. Um erro clássico é dizer "î vale 1 newton" — não vale. î é pura direção.</p>
+  </div>
+
+  <h4>Como se escreve um vetor em versores</h4>
+  <div class="fb">
+    <span class="lbl">Decomposição cartesiana</span>
+    v⃗ = v<sub>x</sub> î + v<sub>y</sub> ĵ
+    <span class="sm">v<sub>x</sub> é o quanto o vetor "anda" na horizontal (positivo para a direita);
+    v<sub>y</sub>, o quanto ele "anda" na vertical (positivo para cima).</span>
+  </div>
+
+  <div class="fb">
+    <span class="lbl">Módulo (Pitágoras)</span>
+    |v⃗| = √( v<sub>x</sub>² + v<sub>y</sub>² )
+    <span class="sm">O módulo é a <strong>hipotenusa</strong> do triângulo formado pelas componentes.
+    Sempre positivo — sinal nenhum sobrevive à raiz.</span>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 640 400" role="img" aria-label="Plano cartesiano com os vetores do caderno em versores">
+      <defs>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g stroke="#EDE5D6" stroke-width="1">
+        <path d="M40 40H600M40 80H600M40 120H600M40 160H600M40 240H600M40 280H600M40 320H600M40 360H600"/>
+        <path d="M80 30V370M120 30V370M160 30V370M240 30V370M280 30V370M360 30V370M400 30V370M440 30V370M480 30V370M520 30V370M560 30V370"/>
+      </g>
+      <line x1="40" y1="200" x2="605" y2="200" stroke="#7A8794" stroke-width="1.6"/>
+      <line x1="200" y1="25" x2="200" y2="375" stroke="#7A8794" stroke-width="1.6"/>
+      <text x="596" y="218" font-family="JetBrains Mono,monospace" font-size="13" fill="#7A8794">x</text>
+      <text x="208" y="34" font-family="JetBrains Mono,monospace" font-size="13" fill="#7A8794">y</text>
+
+      <g color="#1D4E7C" stroke="#1D4E7C" stroke-width="3" marker-end="url(#ar2)">
+        <line x1="200" y1="200" x2="356" y2="83"/>
+      </g>
+      <text x="362" y="80" font-family="JetBrains Mono,monospace" font-size="14" fill="#1D4E7C" font-weight="700">a⃗ = 4î + 3ĵ</text>
+
+      <g color="#B03A3A" stroke="#B03A3A" stroke-width="3" marker-end="url(#ar2)">
+        <line x1="200" y1="200" x2="82" y2="45"/>
+      </g>
+      <text x="46" y="34" font-family="JetBrains Mono,monospace" font-size="14" fill="#B03A3A" font-weight="700">P⃗ = −6î + 8ĵ</text>
+
+      <g color="#2C7A5B" stroke="#2C7A5B" stroke-width="3" marker-end="url(#ar2)">
+        <line x1="200" y1="200" x2="200" y2="200"/>
+        <line x1="200" y1="200" x2="122" y2="277"/>
+      </g>
+      <text x="34" y="300" font-family="JetBrains Mono,monospace" font-size="14" fill="#2C7A5B" font-weight="700">b⃗ = −3î − 3ĵ</text>
+
+      <g color="#12385C" stroke="#12385C" stroke-width="3" marker-end="url(#ar2)">
+        <line x1="200" y1="200" x2="392" y2="200"/>
+      </g>
+      <text x="400" y="194" font-family="JetBrains Mono,monospace" font-size="14" fill="#12385C" font-weight="700">n⃗ = 5î</text>
+
+      <g color="#EF9A21" stroke="#EF9A21" stroke-width="3" marker-end="url(#ar2)">
+        <line x1="200" y1="200" x2="272" y2="272"/>
+      </g>
+      <text x="282" y="292" font-family="JetBrains Mono,monospace" font-size="14" fill="#B87113" font-weight="700">F⃗₄ = 2î − 2ĵ</text>
+
+      <g stroke="#B03A3A" stroke-width="2.4" fill="none">
+        <path d="M200 200 h20"/><path d="M200 200 v-20"/>
+      </g>
+      <text x="206" y="216" font-family="JetBrains Mono,monospace" font-size="11" fill="#B03A3A">î</text>
+      <text x="184" y="192" font-family="JetBrains Mono,monospace" font-size="11" fill="#B03A3A">ĵ</text>
+    </svg>
+    <figcaption>Os cinco vetores anotados no seu caderno, desenhados na mesma origem. Cada quadrado
+    da malha vale 1 unidade. Repare que <strong>o desenho e a expressão algébrica dizem a mesma
+    coisa</strong> — a expressão só é mais confiável.</figcaption>
+  </figure>
+
+  <h4>Conferindo os módulos do seu caderno, um a um</h4>
+  <p>A página seguinte do caderno traz só a lista de módulos. Vamos verificar cada conta:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Vetor</th><th>Componentes</th><th>Conta do módulo</th><th>Resultado</th><th>Confere?</th></tr></thead>
+    <tbody>
+      <tr><td><span class="f">a⃗</span></td><td>4î + 3ĵ</td>
+        <td>√(4² + 3²) = √(16+9) = √25</td><td><span class="f">5 u</span></td>
+        <td style="color:var(--green);font-weight:700">Sim</td></tr>
+      <tr><td><span class="f">P⃗</span></td><td>−6î + 8ĵ</td>
+        <td>√((−6)² + 8²) = √(36+64) = √100</td><td><span class="f">10 u</span></td>
+        <td style="color:var(--green);font-weight:700">Sim</td></tr>
+      <tr><td><span class="f">n⃗</span></td><td>5î (+ 0ĵ)</td>
+        <td>√(5² + 0²) = √25</td><td><span class="f">5 u</span></td>
+        <td style="color:var(--green);font-weight:700">Sim</td></tr>
+      <tr><td><span class="f">F⃗₄</span></td><td>2î − 2ĵ</td>
+        <td>√(2² + (−2)²) = √8 = 2√2</td><td><span class="f">2√2 u ≈ 2,83</span></td>
+        <td style="color:var(--green);font-weight:700">Sim</td></tr>
+      <tr><td><span class="f">î</span> e <span class="f">ĵ</span></td><td>versores</td>
+        <td>por definição</td><td><span class="f">1 u</span></td>
+        <td style="color:var(--green);font-weight:700">Sim</td></tr>
+      <tr style="background:rgba(176,58,58,.06)"><td><span class="f">b⃗</span></td>
+        <td>ver alerta abaixo</td><td>ver alerta abaixo</td>
+        <td><span class="f">3√2 u</span> (anotado)</td>
+        <td style="color:var(--red);font-weight:700">Verificar</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-trap">
+    <span class="tag">Atenção — divergência entre suas duas páginas</span>
+    <p>Na página das expressões vetoriais, o vetor <strong>b⃗</strong> parece estar escrito como
+    <span class="f">b⃗ = −5î − 3ĵ</span>. Mas na página dos módulos você anotou
+    <span class="f">|b⃗| = 3√2 u</span>. Esses dois dados <strong>não fecham</strong>:</p>
+    <ul>
+      <li>Se <span class="f">b⃗ = −5î − 3ĵ</span> &nbsp;→&nbsp; |b⃗| = √(25 + 9) = <strong>√34 ≈ 5,83 u</strong>
+      &nbsp;(<em>e não</em> 3√2).</li>
+      <li>Se <span class="f">b⃗ = −3î − 3ĵ</span> &nbsp;→&nbsp; |b⃗| = √(9 + 9) = √18 =
+      <strong>3√2 ≈ 4,24 u</strong> &nbsp;✓ bate exatamente com o anotado.</li>
+    </ul>
+    <p style="margin-bottom:0">A leitura mais provável, portanto, é
+    <strong><span class="f">b⃗ = −3î − 3ĵ</span></strong> — e o desenho reforça isso, porque a seta
+    verde do caderno desce a <strong>45°</strong> para a esquerda, que é exatamente o ângulo de um
+    vetor com componentes iguais em módulo. <strong>Confira o traço no seu caderno</strong>: um
+    "3" mal fechado vira "5" com facilidade. Não é um detalhe — é a diferença entre acertar e
+    errar a conta inteira.</p>
+  </div>
+
+  <h4>Por que isso importa em estática</h4>
+  <p>Porque somar vetores em versores é <strong>trivial</strong>: some componente com componente.</p>
+
+  <div class="fb">
+    <span class="lbl">Soma vetorial em versores</span>
+    (a<sub>x</sub>î + a<sub>y</sub>ĵ) + (b<sub>x</sub>î + b<sub>y</sub>ĵ) = (a<sub>x</sub>+b<sub>x</sub>)î + (a<sub>y</sub>+b<sub>y</sub>)ĵ
+    <span class="sm">O î só conversa com o î; o ĵ só conversa com o ĵ. Nunca misture.</span>
+  </div>
+
+  <p>E a condição de equilíbrio vira duas equações escalares simples:</p>
+
+  <div class="scheme">Σ F⃗ = 0⃗
+  ↓
+(ΣF<sub>x</sub>) î + (ΣF<sub>y</sub>) ĵ = 0î + 0ĵ
+  ↓
+<span class="a">ΣF<sub>x</sub> = 0</span>   e   <span class="a">ΣF<sub>y</sub> = 0</span>   ← duas equações, duas incógnitas</div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Exemplo</span><span class="t">Somando os vetores do próprio caderno</span></div>
+    <div class="ex-b">
+      <p>Some <span class="f">a⃗ = 4î + 3ĵ</span>, <span class="f">b⃗ = −3î − 3ĵ</span> e
+      <span class="f">n⃗ = 5î</span>. Depois calcule o módulo da resultante.</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">x</span><div class="v">
+          <p>4 + (−3) + 5 = <strong>6</strong></p></div></div>
+        <div class="step"><span class="k">y</span><div class="v">
+          <p>3 + (−3) + 0 = <strong>0</strong></p></div></div>
+        <div class="step"><span class="k">R⃗</span><div class="v">
+          <p><span class="f">R⃗ = 6î + 0ĵ = 6î</span> — um vetor puramente horizontal, apontando
+          para a direita.</p></div></div>
+        <div class="step"><span class="k">|R⃗|</span><div class="v">
+          <p>√(6² + 0²) = 6</p>
+          <span class="ans">|R⃗| = 6 u, na direção de +x</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Leitura física:</strong> se esses três
+      vetores fossem forças sobre um ponto material, ele <strong>não estaria em equilíbrio</strong>
+      — sobrariam 6 u de força para a direita. Para equilibrar, faltaria uma quarta força
+      <span class="f">F⃗ = −6î</span>.</p>
+    </div>
+  </div>
+
+  <h3>1.5 · Os três métodos de resolver estática do ponto material</h3>
+  <p>Qualquer questão de fios, cordas, roldanas e trações cai em um destes três caminhos.
+  Saber escolher economiza minutos preciosos de prova.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Método A — Decomposição em eixos</h4>
+      <p style="font-size:.92rem">Escolha dois eixos perpendiculares (normalmente x e y),
+      projete <strong>todas</strong> as forças e imponha
+      <span class="f">ΣF<sub>x</sub>=0</span> e <span class="f">ΣF<sub>y</sub>=0</span>.</p>
+      <ul>
+        <li><strong>Quando usar:</strong> sempre que houver 3 ou mais forças, ou ângulos "quebrados".</li>
+        <li><strong>Vantagem:</strong> nunca falha.</li>
+        <li><strong>Cuidado:</strong> escolher bem os eixos. Em plano inclinado, incline os eixos junto.</li>
+      </ul>
+    </div>
+    <div class="card card--red">
+      <h4>Método B — Polígono fechado</h4>
+      <p style="font-size:.92rem">O gabarito da sua Lista 08 diz textualmente:
+      <em class="hl">"no equilíbrio a força resultante é nula e o polígono de forças é fechado"</em>.
+      Coloque cada vetor na ponta do anterior; se voltar à origem, há equilíbrio.</p>
+      <ul>
+        <li><strong>Quando usar:</strong> exatamente 3 forças, ou quando a pergunta é comparativa
+        ("T₁ é maior ou menor que P?").</li>
+        <li><strong>Vantagem:</strong> responde sem calcular nada.</li>
+      </ul>
+    </div>
+    <div class="card card--green">
+      <h4>Método C — Lei dos senos (Lamy)</h4>
+      <p style="font-size:.92rem"><em class="hl">Complemento para melhor compreensão.</em>
+      Com três forças em equilíbrio, elas formam um triângulo, e vale:</p>
+      <p style="text-align:center"><span class="f">F₁/sen α₁ = F₂/sen α₂ = F₃/sen α₃</span></p>
+      <ul style="margin-top:.5rem">
+        <li>α<sub>i</sub> é o ângulo <strong>oposto</strong> a F<sub>i</sub> no triângulo (ou o
+        ângulo entre as <em>outras duas</em> forças).</li>
+        <li><strong>Quando usar:</strong> três fios com ângulos dados e nenhum eixo natural.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>1.6 · Fios, roldanas e o vocabulário que a banca usa</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Termo do enunciado</th><th>O que significa fisicamente</th><th>Consequência prática</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fio ideal</strong> / corda inextensível</td>
+        <td>Massa desprezível e não estica</td>
+        <td>A tração é a <strong>mesma em todo o fio</strong> e ele transmite a força integralmente.</td></tr>
+      <tr><td><strong>Polia fixa</strong></td>
+        <td>Eixo preso à estrutura</td>
+        <td><strong>Só muda a direção</strong> da força. Não multiplica nada.
+        <span class="f">F = P</span></td></tr>
+      <tr><td><strong>Polia móvel</strong></td>
+        <td>Eixo sobe e desce com a carga</td>
+        <td><strong>Divide a força por 2</strong> (duas cordas sustentam a carga).
+        <span class="f">F = P/2</span></td></tr>
+      <tr><td><strong>n polias móveis</strong></td>
+        <td>Associação em série</td>
+        <td><span class="f">F = P / 2<sup>n</sup></span> — cada polia móvel divide de novo por 2.</td></tr>
+      <tr><td><strong>Tração / tensão</strong></td>
+        <td>Força que o fio faz</td>
+        <td>Sempre <strong>puxa</strong>, nunca empurra, e aponta <strong>ao longo do fio</strong>.</td></tr>
+      <tr><td><strong>Normal (N)</strong></td>
+        <td>Força de contato da superfície</td>
+        <td>Sempre <strong>perpendicular</strong> à superfície. N nem sempre é igual a P.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.7 · Exercícios resolvidos — Lista 08</h3>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q1</span><span class="t">VUNESP–FMABC 2024 · o semáforo em dois fios</span></div>
+    <div class="ex-b">
+      <p>Um semáforo de peso <span class="f">P</span> está preso por dois fios ideais, 1 e 2,
+      <strong>ambos inclinados</strong> em relação à vertical. Sendo T₁ e T₂ as trações, em
+      equilíbrio: (a) T₂ = P &nbsp; (b) T₂ &gt; P &nbsp; (c) T₁ &gt; P &nbsp; (d) T₁ = P &nbsp;
+      (e) T₁ &lt; P</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>Três forças agem no ponto: T⃗₁, T⃗₂ e P⃗. Como o equilíbrio exige polígono fechado,
+          elas formam um <strong>triângulo</strong>.</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>Os fios são perpendiculares entre si (indicado no desenho pelo ângulo reto). Logo o
+          triângulo de forças é <strong>retângulo</strong>, e o peso P⃗ é a
+          <strong>hipotenusa</strong>.</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>Em todo triângulo retângulo, a hipotenusa é o maior lado. Portanto
+          <span class="f">T₁ &lt; P</span> <strong>e</strong> <span class="f">T₂ &lt; P</span>.</p>
+          <span class="ans">Alternativa E</span></div></div>
+      </div>
+      <div class="box b-key" style="margin-top:1.1rem">
+        <span class="tag">A lição que fica</span>
+        <p style="margin-bottom:0">Nem sempre é preciso calcular. Aqui, reconhecer que o peso é a
+        hipotenusa resolve em 10 segundos. <strong>Só quando os dois fios são verticais</strong>
+        (ou quando um deles é vertical e sozinho) a tração pode chegar a valer P.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q2</span><span class="t">VUNESP–Diamantina · o quadro em três fios, e um deles arrebenta</span></div>
+    <div class="ex-b">
+      <p>Um quadro é sustentado por três fios A, B e C, com
+      <span class="f">F<sub>A</sub> = 40 N</span>, <span class="f">F<sub>B</sub> = 20 N</span> e
+      <span class="f">F<sub>C</sub> = 40 N</span>. Os fios A e C fazem <strong>30° com a
+      horizontal</strong>; B é vertical. O fio B rompe e o quadro passa a ser sustentado só por
+      A e C. Dados <span class="f">sen 30° = 0,50</span> e <span class="f">cos 30° = 0,87</span>,
+      quanto passam a valer as trações em A e C?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>Situação inicial — descobrir P.</strong> Só a componente <em>vertical</em> de
+          cada força sustenta o quadro. Como A e C fazem 30° com a horizontal, fazem
+          <strong>60° com a vertical</strong>:</p>
+          <p><span class="f">F<sub>A</sub>·cos 60° + F<sub>C</sub>·cos 60° + F<sub>B</sub> = P</span></p>
+          <p>40·(0,50) + 40·(0,50) + 20 = 20 + 20 + 20</p>
+          <span class="ans">P = 60 N</span></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><strong>Situação final — B rompeu.</strong> Por simetria, A e C passam a ter a mesma
+          intensidade F:</p>
+          <p><span class="f">F·cos 60° + F·cos 60° = P</span> → 0,50F + 0,50F = 60 → F = 60</p>
+          <span class="ans">F = 60 N &nbsp;·&nbsp; Alternativa C</span></div></div>
+      </div>
+      <div class="box b-trap" style="margin-top:1.1rem">
+        <span class="tag">Onde quase todo mundo erra</span>
+        <p style="margin-bottom:0">O enunciado dá o ângulo com a <strong>horizontal</strong> (30°),
+        mas quem sustenta o peso é a componente <strong>vertical</strong>. Você tem duas saídas
+        equivalentes: usar <span class="f">cos 60°</span> ou usar <span class="f">sen 30°</span> —
+        ambos valem 0,50. Quem usa <span class="f">cos 30° = 0,87</span> por reflexo erra a questão.
+        <strong>Sempre desenhe o ângulo antes de escolher seno ou cosseno.</strong> O valor 0,87 foi
+        colocado no enunciado justamente como isca.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q3</span><span class="t">PISM–UFJF 2024 · associação de polias</span></div>
+    <div class="ex-b">
+      <p>Tijolos e suporte com massa total de <strong>120 kg</strong> são elevados por um sistema
+      com <strong>duas polias móveis</strong> e uma fixa. Qual a intensidade mínima da força
+      externa F? <span class="f">g = 10 m/s²</span></p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>"Força mínima"</strong> = a carga sobe com velocidade constante → a = 0 →
+          equilíbrio. (De novo o gatilho da seção 1.3.)</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><span class="f">P = m·g = 120 · 10 = 1200 N</span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>Percorra o sistema de cima para baixo: se você puxa com F, a primeira polia móvel
+          recebe <strong>2F</strong>, e a segunda recebe <strong>4F</strong>. É esse 4F que sustenta
+          a carga:</p>
+          <p><span class="f">4F = P</span> → <span class="f">F = 1200/4</span></p>
+          <span class="ans">F = 300 N &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <div class="box b-comp" style="margin-top:1.1rem">
+        <span class="tag">Complemento para melhor compreensão</span>
+        <p style="margin-bottom:0">O padrão <span class="f">F = P/2ⁿ</span> vale com n = número de
+        <strong>polias móveis</strong> (aqui n = 2, logo P/4). Mas <strong>não decore</strong>:
+        prefira o método do gabarito, subindo a corda e dobrando a força a cada polia móvel. Se a
+        montagem for atípica — e as bancas adoram montagens atípicas — a fórmula falha e o
+        raciocínio não.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q4</span><span class="t">ENEM · o slackline (a questão mais bonita da lista)</span></div>
+    <div class="ex-b">
+      <p>Uma atleta de <strong>80 kg</strong> fica no meio de uma fita de slackline, que se
+      desloca até formar <strong>10° com a horizontal</strong>. Com
+      <span class="f">g = 10 m/s²</span>, <span class="f">cos 10° = 0,98</span> e
+      <span class="f">sen 10° = 0,17</span>, qual a força que a fita exerce em cada árvore?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><span class="f">P = 80 · 10 = 800 N</span>. Duas trações T iguais (por simetria)
+          sobem, cada uma inclinada de 10° acima da horizontal.</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>A componente <strong>vertical</strong> de cada tração é
+          <span class="f">T·sen 10°</span>. Equilíbrio vertical:</p>
+          <p><span class="f">2·T·sen 10° = P</span> → 2T(0,17) = 800 → 0,34T = 800</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p><span class="f">T = 800/0,34 = 400/0,17 ≈ 2353 N</span></p>
+          <span class="ans">T ≈ 2,4 × 10³ N &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <div class="box b-prova" style="margin-top:1.1rem">
+        <span class="tag">Por que esta questão cai tanto</span>
+        <p>Porque o resultado é <strong>contraintuitivo e verificável</strong>: uma pessoa de 800 N
+        gera quase <strong>3 vezes o próprio peso</strong> em cada árvore. E o motivo é geométrico:
+        quanto <strong>menor</strong> o ângulo da fita com a horizontal, menor o
+        <span class="f">sen θ</span> e <strong>maior</strong> a tração.</p>
+        <p style="margin-bottom:0"><strong>Consequência-limite:</strong> se a fita ficasse
+        perfeitamente horizontal (θ = 0), teríamos sen 0° = 0 e T → ∞. Ou seja: é
+        <strong>fisicamente impossível</strong> esticar um varal, um cabo ou uma corda até ficarem
+        perfeitamente retos com um peso no meio. Guarde esta frase — ela já foi enunciado inteiro
+        de questão discursiva.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q5</span><span class="t">ENEM 2023 · os dois aparelhos de musculação</span></div>
+    <div class="ex-b">
+      <p>Aparelho <strong>1</strong>: só polias fixas, carga M₁. Aparelho <strong>2</strong>: tem
+      uma polia móvel, carga M₂. Para que o usuário faça a <strong>mesma força F</strong> nos dois,
+      com velocidade constante, qual deve ser a razão <span class="f">M₂/M₁</span>?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>Aparelho 1</strong> — polia fixa só muda a direção:</p>
+          <p><span class="f">F = P₁ = M₁·g</span> &nbsp;&nbsp;(I)</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><strong>Aparelho 2</strong> — a polia móvel é sustentada por dois trechos de corda,
+          cada um com tração F:</p>
+          <p><span class="f">2F = P₂ = M₂·g</span> → <span class="f">F = M₂·g/2</span> &nbsp;&nbsp;(II)</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>Igualando (I) e (II): <span class="f">M₁·g = M₂·g/2</span></p>
+          <span class="ans">M₂/M₁ = 2 &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Interpretação:</strong> no aparelho com
+      polia móvel você precisa pendurar o <strong>dobro</strong> de peso para sentir o mesmo esforço.
+      Como o próprio enunciado resume: <em class="hl">"as polias fixas apenas mudam a orientação das
+      forças, enquanto a polia móvel divide as forças"</em>.</p>
+    </div>
+  </div>
+
+  <h3>1.8 · Pegadinhas e erros frequentes — Estática</h3>
+  <div class="box b-trap">
+    <span class="tag">Erros que mais custam pontos</span>
+    <ol style="margin-bottom:0">
+      <li><strong>Somar módulos em vez de componentes.</strong> ΣF⃗ = 0⃗ é vetorial. Sempre.</li>
+      <li><strong>Confundir o ângulo de referência.</strong> Se o ângulo é dado com a horizontal,
+      a componente vertical usa <em>seno</em>; se é dado com a vertical, usa <em>cosseno</em>.
+      Desenhe antes de escrever.</li>
+      <li><strong>Achar que N = P sempre.</strong> A normal só vale o peso em superfície horizontal
+      e sem outras forças verticais. Em plano inclinado, <span class="f">N = P·cos θ</span>.</li>
+      <li><strong>Esquecer que MRU também é equilíbrio.</strong> "Velocidade constante" e "repouso"
+      dão exatamente a mesma equação.</li>
+      <li><strong>Tratar corpo extenso como ponto material.</strong> Se a questão fala em barra,
+      viga, alavanca, gangorra ou "ponto de apoio", há <strong>rotação possível</strong> — você
+      precisa também de <span class="f">Σ momentos = 0</span> (aparece na Q4 da sua Lista 05).</li>
+      <li><strong>Colocar força que não existe.</strong> Só entram no diagrama forças que
+      <em>outros corpos</em> fazem <em>naquele</em> corpo. "Força do movimento" não existe.</li>
+      <li><strong>Inverter tração e compressão.</strong> Fio só puxa. Se a conta der tração
+      negativa, o modelo está errado (provavelmente o fio estaria frouxo).</li>
+    </ol>
+  </div>
+
+  <h3>1.9 · Vídeos completos — Estática</h3>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=46CYw-ZYI40" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Equilíbrio de um ponto material — Estática, Aula 1</span>
+        <span class="ch">Prof. Marcelo Boaro</span>
+        <span class="ds">Aula completa e detalhada: define ponto material, monta ΣF = 0 e resolve
+        exemplos com decomposição. É a aula que mais se aproxima do seu caderno.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=wSr5kAz3-bA" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Estática do Ponto Material — conceitos gerais</span>
+        <span class="ch">Stoodi</span>
+        <span class="ds">Aula mais direta, boa para revisão rápida antes da prova e para fixar o
+        vocabulário de fios e trações.</span>
+      </span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- ============================== PASCAL ============================== -->
+<section id="pascal">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="sec-num">Assunto 02</span>
+    <h2>Princípio de Pascal</h2>
+    <p class="sec-lead">Por que um líquido "espalha" pressão, como a prensa hidráulica multiplica
+    força — e por que ela <strong>não</strong> multiplica energia.</p>
+  </div>
+
+  <h3>2.1 · As duas fórmulas de base (pré-requisito)</h3>
+  <p>Pascal só faz sentido depois de duas ideias. Elas não estão nesta lista de tópicos, mas sem
+  elas nada fecha:</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Definição de pressão</h4>
+      <div class="fb" style="margin:.6rem 0">p = <span class="frac"><span class="num">F</span><span class="den">A</span></span></div>
+      <p style="font-size:.9rem;margin-bottom:0">Força <strong>perpendicular</strong> dividida pela
+      área. Unidade SI: <span class="f">Pa = N/m²</span>. Mesma força em área menor →
+      pressão maior. É por isso que a agulha da seringa fura.</p>
+    </div>
+    <div class="card card--red">
+      <h4>Lei de Stevin</h4>
+      <div class="fb" style="margin:.6rem 0">p<sub>B</sub> = p<sub>A</sub> + μ·g·h</div>
+      <p style="font-size:.9rem;margin-bottom:0">Descer <span class="f">h</span> dentro de um
+      líquido de densidade <span class="f">μ</span> acrescenta <span class="f">μgh</span> de pressão.
+      Pontos na <strong>mesma altura</strong> do <strong>mesmo líquido em equilíbrio</strong> têm a
+      <strong>mesma pressão</strong>.</p>
+    </div>
+  </div>
+
+  <div class="box b-note">
+    <span class="tag">Notação</span>
+    <p style="margin-bottom:0">Seu material usa <span class="f">μ</span> (mi) para densidade. Outros
+    livros usam <span class="f">ρ</span> (rô) ou <span class="f">d</span>. É a mesma grandeza:
+    <span class="f">μ = m/V</span>. Nesta aula mantemos o <span class="f">μ</span> do seu material,
+    para você não se perder na hora de comparar com a lista.</p>
+  </div>
+
+  <h3>2.2 · A demonstração — Pascal sai de Stevin</h3>
+  <p>O enunciado do Princípio de Pascal não caiu do céu: ele é uma <strong>consequência direta</strong>
+  da Lei de Stevin somada à incompressibilidade do líquido. Acompanhe o raciocínio do seu material:</p>
+
+  <div class="scheme">Dois pontos A (superfície) e B (profundidade h) no mesmo líquido:
+
+      <span class="b">p_B = p_A + μ·g·h</span>
+
+O líquido é <span class="a">INCOMPRESSÍVEL</span>  →  volume não muda
+                              →  densidade μ é constante
+                              →  a altura h entre A e B é constante
+                              →  a parcela <span class="c">μ·g·h é CONSTANTE</span>
+
+Se p_A varia de Δp_A, então p_B varia da MESMA quantidade:
+
+      <span class="a">Δp_B = Δp_A</span>    ← este é o Princípio de Pascal</div>
+
+  <div class="fb">
+    <span class="lbl">Princípio de Pascal (1663)</span>
+    Δp<sub>A</sub> = Δp<sub>B</sub>
+    <span class="sm">"Os líquidos transmitem <strong>integralmente</strong> as variações de pressão
+    que recebem." Qualquer variação provocada em um ponto de um líquido em equilíbrio chega
+    <strong>inteira</strong> a todos os outros pontos.</span>
+  </div>
+
+  <div class="box b-trap">
+    <span class="tag">Pegadinha nº 2 — Pascal ≠ Stevin</span>
+    <p style="margin-bottom:0">Pascal fala de <strong>VARIAÇÃO</strong> de pressão (Δp), não de
+    pressão. As pressões em dois pontos de alturas diferentes <strong>continuam diferentes</strong>
+    (Stevin garante isso). O que é igual é o <em>acréscimo</em> que ambos recebem. Escrever
+    "p<sub>A</sub> = p<sub>B</sub>" em vez de "Δp<sub>A</sub> = Δp<sub>B</sub>" é um dos erros
+    conceituais mais comuns e derruba questões discursivas inteiras.</p>
+  </div>
+
+  <h3>2.3 · A prensa hidráulica</h3>
+  <p>Aplicando Pascal a dois êmbolos de áreas diferentes no mesmo líquido, obtém-se a máquina
+  simples mais importante do capítulo:</p>
+
+  <figure>
+    <svg viewBox="0 0 660 340" role="img" aria-label="Esquema da prensa hidráulica com êmbolo pequeno e êmbolo grande">
+      <defs>
+        <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <path d="M70 130 L70 300 Q70 315 85 315 L575 315 Q590 315 590 300 L590 120 L500 120 L500 285 L160 285 L160 130 Z"
+            fill="#E9F1F7" stroke="#12385C" stroke-width="2.4"/>
+      <rect x="70" y="118" width="90" height="16" fill="#12385C"/>
+      <rect x="500" y="106" width="90" height="16" fill="#12385C"/>
+      <line x1="70" y1="160" x2="160" y2="160" stroke="#B03A3A" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="500" y1="160" x2="590" y2="160" stroke="#B03A3A" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="160" y1="160" x2="500" y2="160" stroke="#B03A3A" stroke-width="1" stroke-dasharray="3 5"/>
+      <g color="#B03A3A" stroke="#B03A3A" stroke-width="2.8" marker-end="url(#ar3)">
+        <line x1="115" y1="55" x2="115" y2="110"/>
+      </g>
+      <g color="#2C7A5B" stroke="#2C7A5B" stroke-width="2.8" marker-end="url(#ar3)">
+        <line x1="545" y1="98" x2="545" y2="46"/>
+      </g>
+      <text x="92" y="45" font-family="JetBrains Mono,monospace" font-size="15" fill="#B03A3A" font-weight="700">F_A</text>
+      <text x="524" y="38" font-family="JetBrains Mono,monospace" font-size="15" fill="#2C7A5B" font-weight="700">F_B</text>
+      <text x="76" y="200" font-family="JetBrains Mono,monospace" font-size="13.5" fill="#12385C" font-weight="700">A_A (pequena)</text>
+      <text x="470" y="200" font-family="JetBrains Mono,monospace" font-size="13.5" fill="#12385C" font-weight="700">A_B (grande)</text>
+      <g stroke="#EF9A21" stroke-width="2" fill="none" marker-end="url(#ar3)" color="#EF9A21">
+        <line x1="40" y1="126" x2="40" y2="158"/>
+        <line x1="620" y1="158" x2="620" y2="114"/>
+      </g>
+      <text x="14" y="150" font-family="JetBrains Mono,monospace" font-size="13" fill="#B87113" font-weight="700">d_A</text>
+      <text x="628" y="140" font-family="JetBrains Mono,monospace" font-size="13" fill="#B87113" font-weight="700">d_B</text>
+      <text x="290" y="255" font-family="Hanken Grotesk,sans-serif" font-size="14" fill="#12385C" font-style="italic">líquido incompressível</text>
+    </svg>
+    <figcaption>Aperte pouco no êmbolo pequeno (F<sub>A</sub>, deslocamento grande d<sub>A</sub>) e
+    o êmbolo grande devolve muita força (F<sub>B</sub>) com deslocamento pequeno (d<sub>B</sub>).
+    A troca é <strong>exata</strong>.</figcaption>
+  </figure>
+
+  <div class="fb">
+    <span class="lbl">Prensa hidráulica — relação fundamental</span>
+    <span class="frac"><span class="num">F<sub>A</sub></span><span class="den">A<sub>A</sub></span></span>
+    &nbsp;=&nbsp;
+    <span class="frac"><span class="num">F<sub>B</sub></span><span class="den">A<sub>B</sub></span></span>
+    <span class="sm">"Em uma prensa hidráulica, as forças têm intensidades <strong>diretamente
+    proporcionais</strong> às áreas dos respectivos êmbolos."</span>
+  </div>
+
+  <h4>As áreas — a parte que seu caderno já antecipou</h4>
+  <p>Na margem da página você anotou as três fórmulas de área que as bancas usam:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Formato do êmbolo</th><th>Área</th><th>Cuidado</th></tr></thead>
+    <tbody>
+      <tr><td>Circular (o mais comum)</td><td><span class="f">A = π·r²</span></td>
+        <td>Se o enunciado der o <strong>diâmetro D</strong>, então <span class="f">r = D/2</span> e
+        <span class="f">A = πD²/4</span>.</td></tr>
+      <tr><td>Retangular</td><td><span class="f">A = b·h</span></td>
+        <td>b e h na mesma unidade.</td></tr>
+      <tr><td>Triangular</td><td><span class="f">A = b·h/2</span></td>
+        <td>h é a <strong>altura</strong>, não o lado.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-trap">
+    <span class="tag">Pegadinha nº 3 — a razão é ao QUADRADO</span>
+    <p style="margin-bottom:0">Em êmbolos circulares, o π <strong>cancela</strong> e sobra:
+    <span class="f">A<sub>B</sub>/A<sub>A</sub> = (R<sub>B</sub>/R<sub>A</sub>)² = (D<sub>B</sub>/D<sub>A</sub>)²</span>.
+    Dobrar o <em>raio</em> quadruplica a força. Quem esquece o expoente 2 erra por um fator 2, 4 ou
+    100 — e a alternativa errada está sempre lá esperando.</p>
+  </div>
+
+  <h3>2.4 · Conservação do trabalho — o preço de multiplicar força</h3>
+  <p>Seu caderno registra as duas linhas centrais:</p>
+  <div class="scheme"><span class="b">Princípio de Conservação do Trabalho</span>
+      W<sub>FA</sub> = W<sub>FB</sub>   →   <span class="a">F_A · d_A = F_B · d_B</span></div>
+
+  <p>De onde vem isso? Da <strong>incompressibilidade</strong>, de novo. O volume que desce de um
+  lado é exatamente o volume que sobe do outro:</p>
+
+  <div class="scheme">ΔV_A = ΔV_B
+   ↓
+A_A · d_A = A_B · d_B
+   ↓
+<span class="b">A_B/A_A = d_A/d_B</span>   (II)
+
+Combinando com  <span class="b">F_B/F_A = A_B/A_A</span>  (I):
+
+   <span class="a">F_B · d_B = F_A · d_A</span>   ← o trabalho da força transmitida
+                             é igual ao trabalho da força aplicada</div>
+
+  <div class="fb">
+    <span class="lbl">Trabalho mecânico (do seu caderno)</span>
+    W<sub>F</sub> = F · d · cos θ
+    <span class="sm">Transferência de energia devida à ação de forças. <strong>θ é o ângulo entre
+    F⃗ e d⃗</strong>. Quando a força tem o mesmo sentido do deslocamento, θ = 0° e cos 0° = 1 —
+    exatamente a simplificação usada na sua resolução escrita.</span>
+  </div>
+
+  <div class="box b-key">
+    <span class="tag">A ideia mais importante desta seção</span>
+    <p style="margin-bottom:0">A prensa hidráulica <strong>multiplica força, não energia</strong>.
+    Tudo o que você ganha em intensidade, perde <em>na mesma proporção</em> em deslocamento. Não
+    existe máquina que crie energia — se existisse, seria um moto-perpétuo. A prensa é uma
+    <strong>troca</strong>: força grande e caminho curto de um lado; força pequena e caminho longo
+    do outro.</p>
+  </div>
+
+  <h3>2.5 · Vantagem mecânica</h3>
+  <div class="fb">
+    <span class="lbl">Vantagem mecânica — "ganho de força"</span>
+    V<sub>m</sub> = <span class="frac"><span class="num">F<sub>maior</sub></span><span class="den">F<sub>menor</sub></span></span>
+    &nbsp;=&nbsp;
+    <span class="frac"><span class="num">A<sub>B</sub></span><span class="den">A<sub>A</sub></span></span>
+    &nbsp;=&nbsp;
+    ( <span class="frac"><span class="num">R<sub>B</sub></span><span class="den">R<sub>A</sub></span></span> )²
+    &nbsp;=&nbsp;
+    <span class="frac"><span class="num">d<sub>A</sub></span><span class="den">d<sub>B</sub></span></span>
+    <span class="sm">É o <strong>fator de multiplicação da força</strong>. Grandeza
+    <strong>adimensional</strong> — seu caderno destaca "(sem U.M.)", isto é, sem unidade de medida.</span>
+  </div>
+
+  <p>Repare que a mesma vantagem mecânica pode ser lida de quatro maneiras: pela razão das forças,
+  das áreas, dos raios ao quadrado ou dos deslocamentos <strong>invertidos</strong>. Essa última é a
+  que mais gente esquece — e é a que resolve as questões de freio hidráulico.</p>
+
+  <h3>2.6 · O exercício do seu caderno, passo a passo</h3>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Lista 05 · Q1</span><span class="t">O furgão de 2 toneladas no elevador hidráulico</span></div>
+    <div class="ex-b">
+      <p><strong>Dados:</strong> <span class="f">S₁ = 1,0·10² cm²</span> (êmbolo pequeno),
+      <span class="f">S₂ = 2,0·10⁴ cm²</span> (êmbolo grande), massa do furgão
+      <span class="f">m<sub>F</sub> = 2,0 t</span>, <span class="f">g = 10 m/s²</span>.
+      <strong>(a)</strong> Determine F₁ sabendo que o furgão sobe em movimento retilíneo e uniforme
+      de velocidade muito baixa. <strong>(b)</strong> Determine o deslocamento do êmbolo S₁ para que
+      o furgão suba 1,0 m.</p>
+
+      <div class="ex-sol">
+        <div class="step"><span class="k">a·1</span><div class="v">
+          <p><strong>Traduzir a massa em peso.</strong> 2,0 t = 2,0·10³ kg.</p>
+          <p><span class="f">P<sub>F</sub> = m·g = 2,0·10³ · 10 = 2,0·10⁴ N</span></p></div></div>
+
+        <div class="step"><span class="k">a·2</span><div class="v">
+          <p><strong>Usar a estática (assunto 01!).</strong> "Movimento retilíneo e uniforme" →
+          v constante → a = 0 → F<sub>r</sub> = 0 → as forças se equilibram. Logo, a força que o
+          êmbolo faz no furgão vale exatamente o peso dele:</p>
+          <p><span class="f">F₂ = N = P<sub>F</sub> = 2,0·10⁴ N</span></p></div></div>
+
+        <div class="step"><span class="k">a·3</span><div class="v">
+          <p><strong>Aplicar Pascal.</strong></p>
+          <p><span class="f">F₁/S₁ = F₂/S₂</span> → F₁ = F₂ · (S₁/S₂)</p>
+          <p>F₁ = 2,0·10⁴ · <span class="frac"><span class="num">1,0·10²</span><span class="den">2,0·10⁴</span></span>
+          = 2,0·10⁴ · 5,0·10⁻³</p>
+          <span class="ans">F₁ = 1,0 × 10² N = 100 N</span></div></div>
+
+        <div class="step"><span class="k">a·4</span><div class="v">
+          <p><strong>Vantagem mecânica:</strong>
+          <span class="f">V<sub>m</sub> = 20000/100 = 200</span> (sem unidade). A máquina multiplicou
+          sua força por 200: um adulto empurrando com ~100 N levanta duas toneladas.</p></div></div>
+
+        <div class="step"><span class="k">b·1</span><div class="v">
+          <p><strong>Conservação do trabalho.</strong> As duas forças são paralelas aos respectivos
+          deslocamentos, então θ = 0° e cos θ = 1 — é exatamente o que sua resolução escrita
+          registra:</p>
+          <p><span class="f">F₁·d₁·cos 0° = F₂·d₂·cos 0°</span> → <span class="f">F₁·d₁ = F₂·d₂</span></p></div></div>
+
+        <div class="step"><span class="k">b·2</span><div class="v">
+          <p><span class="f">100 · d₁ = 2,0·10⁴ · 1,0</span></p>
+          <span class="ans">d₁ = 2,0 × 10² m = 200 m</span></div></div>
+      </div>
+
+      <div class="box b-comp" style="margin-top:1.2rem">
+        <span class="tag">Complemento para melhor compreensão</span>
+        <p style="margin-bottom:0">O gabarito faz uma observação importante:
+        <em class="hl">"é evidente que não se consegue esse deslocamento de uma só vez, mas sim em
+        vários golpes sucessivos"</em>. É por isso que macacos hidráulicos reais têm uma
+        <strong>alavanca que você bombeia</strong> — cada golpe empurra um pouco de óleo, e uma
+        válvula de retenção impede o retorno. Os 200 m são a soma de centenas de bombeadas. O
+        número parece absurdo, mas é a assinatura física da conservação de energia: 100 N × 200 m =
+        20000 N × 1 m = <strong>20 000 J dos dois lados</strong>.</p>
+      </div>
+
+      <div class="box b-prova" style="margin-top:1rem">
+        <span class="tag">Truque de unidades que economiza tempo</span>
+        <p style="margin-bottom:0">Repare que as áreas ficaram em <strong>cm²</strong> dos dois lados
+        e ninguém converteu para m². Isso é <strong>legítimo</strong>, porque o que entra na conta é a
+        <strong>razão</strong> S₁/S₂ — e a razão não depende da unidade, desde que as duas estejam na
+        <em>mesma</em>. O erro fatal é misturar: S₁ em cm² e S₂ em m². Aí o resultado erra por 10⁴.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>2.7 · As outras aplicações da Lista 05</h3>
+  <p>Cada uma dessas questões testa uma <strong>face diferente</strong> do mesmo princípio. Vale
+  reconhecer o padrão de cada uma:</p>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q2</span><span class="t">A seringa — Pascal ao contrário</span></div>
+    <div class="ex-b">
+      <p>Seringa de diâmetro interno <span class="f">D = 1,0 cm</span>, agulha de diâmetro interno
+      <span class="f">d = 1,0 mm</span>. Aplicando <span class="f">F = 0,50 N</span> no êmbolo, qual
+      a força F' que o líquido aplica no braço do paciente?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>A força F se distribui na área S da seringa, gerando <span class="f">Δp = F/S</span>.
+          Por Pascal, esse acréscimo chega inteiro à agulha, de área s:
+          <span class="f">Δp = F'/s</span>.</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><span class="f">F/S = F'/s</span> → <span class="f">F' = F · (s/S) = F · (d/D)²</span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>F' = 0,50 · (1,0·10⁻³ / 1,0·10⁻²)² = 0,50 · (0,1)² = 0,50 · 0,01</p>
+          <span class="ans">F' = 5,0 × 10⁻³ N</span></div></div>
+      </div>
+      <div class="box b-key" style="margin-top:1.1rem">
+        <span class="tag">A inversão que confunde</span>
+        <p style="margin-bottom:0">Aqui a força <strong>diminui</strong> — e ainda assim a agulha
+        fura. Por quê? Porque quem fura não é a <em>força</em>, é a <strong>pressão</strong>, e a
+        pressão é a mesma nos dois lados. Na ponta da agulha essa pressão age numa área minúscula
+        de pele, e o efeito é o corte. <strong>Pascal transmite pressão; força e área é que se
+        ajustam.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q3</span><span class="t">UNIUBE-MG · o elevador do posto de gasolina</span></div>
+    <div class="ex-b">
+      <p>Carros de até <strong>2 toneladas</strong>. Pistão menor com
+      <span class="f">D<sub>A</sub> = 0,10 m</span> e força máxima <span class="f">200 N</span>.
+      Com <span class="f">g = 10 m/s²</span>, qual o diâmetro do pistão maior?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><span class="f">F<sub>B</sub> = 2,0·10³ · 10 = 2,0·10⁴ N</span>;
+          <span class="f">F<sub>A</sub> = 200 N</span>.</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><span class="f">F<sub>B</sub>/F<sub>A</sub> = (D<sub>B</sub>/D<sub>A</sub>)²</span></p>
+          <p>20000/200 = 100 = (D<sub>B</sub>/0,10)²</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>√100 = 10 = D<sub>B</sub>/0,10</p>
+          <span class="ans">D<sub>B</sub> = 1,0 m &nbsp;·&nbsp; Alternativa C</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Padrão:</strong> quando o enunciado dá
+      <em>diâmetros</em>, use direto a razão ao quadrado. Não perca tempo calculando π·r² — o π
+      cancela.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q4</span><span class="t">Prensa + alavanca — duas máquinas em série</span></div>
+    <div class="ex-b">
+      <p>Força de <strong>10 N</strong> na extremidade de uma alavanca (braços de 10 cm + 10 cm até
+      o ponto fixo), acoplada a uma prensa em que <span class="f">a₂ = 5·a₁</span>. Qual a força F
+      transmitida ao êmbolo maior?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>Etapa 1 — a alavanca.</strong> Aqui a barra é um <strong>corpo extenso</strong>,
+          então vale a 2ª condição de equilíbrio: <span class="f">Σ momentos em relação ao ponto
+          fixo = 0</span>.</p>
+          <p>A força de 10 N está a 20 cm do ponto fixo; a haste do êmbolo está a 10 cm:</p>
+          <p><span class="f">10 · 20 = f₁ · 10</span> → <span class="f">f₁ = 20 N</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><strong>Etapa 2 — a prensa.</strong></p>
+          <p><span class="f">F/f₁ = a₂/a₁ = 5</span> → F = 5 · 20</p>
+          <span class="ans">F = 100 N &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <div class="box b-trap" style="margin-top:1.1rem">
+        <span class="tag">Onde a questão pega</span>
+        <p style="margin-bottom:0">Duas máquinas em série <strong>multiplicam as vantagens
+        mecânicas</strong>: 2 (alavanca) × 5 (prensa) = <strong>10</strong>, e de fato 10 N viraram
+        100 N. Mas atenção: a alavanca <strong>não é ponto material</strong>. Se você tentar
+        resolver só com ΣF = 0, não sai. É a única questão da lista que exige torque.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q5</span><span class="t">Olimpíada Brasileira de Física · o freio hidráulico</span></div>
+    <div class="ex-b">
+      <p>Pistão de comando: <span class="f">A₁ = 100 mm²</span>, deslocado
+      <span class="f">d₁ = 2,0 cm</span>. Êmbolo do freio: <span class="f">A₂ = 400 mm²</span>.
+      Qual o deslocamento do êmbolo do freio?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>Pascal:</strong> <span class="f">F₁/A₁ = F₂/A₂</span> →
+          <span class="f">F₂ = (400/100)·F₁ = 4F₁</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><strong>Conservação do trabalho:</strong> <span class="f">F₁·d₁ = F₂·d₂</span> →
+          F₁·d₁ = 4F₁·d₂</p>
+          <p><span class="f">d₂ = d₁/4 = 2,0/4</span></p>
+          <span class="ans">d₂ = 0,5 cm &nbsp;·&nbsp; Alternativa C</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Leitura de engenharia:</strong> o pedal
+      anda 2 cm, a pastilha anda 0,5 cm — mas com <strong>4× mais força</strong>. É exatamente esse
+      compromisso que faz o freio de um carro funcionar com a força de uma perna.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q6</span><span class="t">VUNESP-FSAR 2023 · três pistões no mesmo fluido</span></div>
+    <div class="ex-b">
+      <p>Pistões 1, 2 e 3 com áreas <span class="f">S</span>, <span class="f">3S</span> e
+      <span class="f">2S</span>. Aplica-se força <span class="f">F</span> no pistão 2. Quais F₁ e F₃
+      mantêm os outros parados?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>Todos no mesmo fluido → mesma variação de pressão:</p>
+          <p><span class="f">F₁/S = F/3S = F₃/2S</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>Do termo do meio: <span class="f">Δp = F/3S</span>. Então:</p>
+          <p><span class="f">F₁ = Δp·S = F/3</span> &nbsp;·&nbsp;
+          <span class="f">F₃ = Δp·2S = 2F/3</span></p>
+          <span class="ans">F₁ = F/3 e F₃ = 2F/3 &nbsp;·&nbsp; Alternativa C</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Padrão:</strong> com <em>vários</em>
+      êmbolos, monte uma <strong>igualdade em cadeia</strong> de F/A. É o mesmo princípio, só com
+      mais termos.</p>
+    </div>
+  </div>
+
+  <h3>2.8 · Pegadinhas e o que mais cai — Pascal</h3>
+  <div class="box b-trap">
+    <span class="tag">Erros que mais custam pontos</span>
+    <ol style="margin-bottom:0">
+      <li><strong>Escrever p<sub>A</sub> = p<sub>B</sub> em vez de Δp<sub>A</sub> = Δp<sub>B</sub>.</strong>
+      Erro conceitual nº 1 do capítulo.</li>
+      <li><strong>Esquecer o quadrado</strong> ao trabalhar com raios ou diâmetros.</li>
+      <li><strong>Confundir raio com diâmetro.</strong> Se o enunciado dá D, divida por 2 antes —
+      ou use direto (D<sub>B</sub>/D<sub>A</sub>)².</li>
+      <li><strong>Achar que a prensa "cria" energia.</strong> Ela não cria. Se a questão pergunta
+      por trabalho ou energia, a resposta é <strong>igual dos dois lados</strong> (prensa ideal).</li>
+      <li><strong>Ignorar o desnível.</strong> Se os êmbolos estiverem em <strong>alturas
+      diferentes</strong>, aparece uma parcela μgh e a relação simples F<sub>A</sub>/A<sub>A</sub> =
+      F<sub>B</sub>/A<sub>B</sub> precisa de correção. A maioria das questões diz "mesmo nível"
+      justamente para evitar isso — <em>leia</em>.</li>
+      <li><strong>Misturar unidades de área.</strong> cm² com cm², m² com m². Nunca cruzado.</li>
+      <li><strong>Confundir peso do êmbolo com a força aplicada.</strong> Quase todas as questões
+      dizem "desprezam-se os pesos dos êmbolos". Quando não dizem, some.</li>
+    </ol>
+  </div>
+
+  <div class="box b-prova">
+    <span class="tag">O que mais cai em prova</span>
+    <ul style="margin-bottom:0">
+      <li><strong>Elevador de veículos / macaco hidráulico</strong> — o caso da sua Q1 e Q3. Quase
+      certeza de aparecer em modelo ENEM.</li>
+      <li><strong>Freio hidráulico</strong> — combina Pascal com conservação do trabalho na mesma
+      questão. É o formato preferido da VUNESP.</li>
+      <li><strong>Seringa / injeção</strong> — testa se você entendeu que pressão é que se transmite.</li>
+      <li><strong>Questões conceituais discursivas</strong> — "explique por que a prensa não viola a
+      conservação de energia". Resposta em uma linha: ganha-se em força e perde-se, na mesma
+      proporção, em deslocamento.</li>
+    </ul>
+  </div>
+
+  <h3>2.9 · Vídeos completos — Pascal</h3>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=MgFKKbmkb3E" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Prensa hidráulica — Teorema de Pascal · Hidrostática, Aula 3</span>
+        <span class="ch">Prof. Marcelo Boaro</span>
+        <span class="ds">Aula completa da playlist de hidrostática. Deduz a relação das áreas e
+        resolve exercícios no mesmo formato da sua Lista 05.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=-8zLdgZwM8U" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Hidrostática — Aula 09: Princípio de Pascal</span>
+        <span class="ch">Videoaula completa · playlist de Hidrostática</span>
+        <span class="ds">Explicação passo a passo do princípio e da prensa, bem devagar. Boa para
+        primeira exposição ao conteúdo.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=S2fAQDdY270" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Hidrostática — Aula 10: Princípio de Pascal (exercícios)</span>
+        <span class="ch">Videoaula completa · playlist de Hidrostática</span>
+        <span class="ds">Continuação só de resolução de exercícios, com as simplificações que
+        aceleram a conta. Assista depois da Aula 09.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=EUEuBwxAFWE" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Densidade e pressão — Hidrostática, Aula 1</span>
+        <span class="ch">Prof. Marcelo Boaro</span>
+        <span class="ds">Pré-requisito. Se p = F/A e a Lei de Stevin ainda te dão dúvida, comece
+        por aqui antes de Pascal.</span>
+      </span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- ============================== ARQUIMEDES ============================== -->
+<section id="arquimedes">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="sec-num">Assunto 03</span>
+    <h2>Princípio de Arquimedes</h2>
+    <p class="sec-lead">De onde o empuxo realmente vem, por que ele não depende da profundidade e
+    como usar a fração imersa para descobrir densidades sem balança.</p>
+  </div>
+
+  <h3>3.1 · A pergunta que abre o capítulo</h3>
+  <p>Sua Lista 07 começa com a provocação certa: <em class="hl">se o aço é mais denso que a água,
+  como um navio de aço flutua?</em></p>
+  <p>A resposta está numa palavra que quase todo aluno pula: <strong>densidade média</strong>.
+  Um bloco maciço de aço afunda. Um casco de aço com compartimentos ocos por dentro tem, no
+  conjunto, densidade média <strong>menor</strong> que a da água — e flutua. O aço não mudou; o
+  <strong>volume</strong> mudou.</p>
+
+  <div class="fb">
+    <span class="lbl">Densidade média de um corpo</span>
+    μ<sub>média</sub> = <span class="frac"><span class="num">massa total</span><span class="den">volume total (incluindo o oco)</span></span>
+    <span class="sm">É essa densidade — e não a do material — que decide se algo flutua.</span>
+  </div>
+
+  <h3>3.2 · A dedução do empuxo (Lei de Arquimedes)</h3>
+  <p>Aqui está o coração do capítulo. Não decore <span class="f">E = μVg</span>: entenda de onde
+  ele sai, porque a dedução responde sozinha três das pegadinhas clássicas.</p>
+
+  <figure>
+    <svg viewBox="0 0 620 360" role="img" aria-label="Cilindro imerso com as quatro forças de pressão do líquido">
+      <defs>
+        <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <path d="M120 55 L120 320 Q120 335 135 335 L485 335 Q500 335 500 320 L500 55"
+            fill="#E9F1F7" stroke="#12385C" stroke-width="2.2"/>
+      <ellipse cx="310" cy="90" rx="190" ry="16" fill="#D6E7F2" stroke="#12385C" stroke-width="1.6"/>
+      <rect x="255" y="150" width="110" height="130" fill="#B9C9DC" stroke="#12385C" stroke-width="2"/>
+      <ellipse cx="310" cy="150" rx="55" ry="13" fill="#CBD9E8" stroke="#12385C" stroke-width="2"/>
+      <ellipse cx="310" cy="280" rx="55" ry="13" fill="#A6B8CE" stroke="#12385C" stroke-width="2"/>
+
+      <g color="#B03A3A" stroke="#B03A3A" stroke-width="2.6" marker-end="url(#ar4)">
+        <line x1="310" y1="112" x2="310" y2="142"/>
+      </g>
+      <text x="320" y="126" font-family="JetBrains Mono,monospace" font-size="14" fill="#B03A3A" font-weight="700">F₁</text>
+
+      <g color="#2C7A5B" stroke="#2C7A5B" stroke-width="3.4" marker-end="url(#ar4)">
+        <line x1="310" y1="330" x2="310" y2="296"/>
+      </g>
+      <text x="320" y="322" font-family="JetBrains Mono,monospace" font-size="14" fill="#2C7A5B" font-weight="700">F₂</text>
+
+      <g color="#7A8794" stroke="#7A8794" stroke-width="2.2" marker-end="url(#ar4)">
+        <line x1="205" y1="215" x2="248" y2="215"/>
+        <line x1="415" y1="215" x2="372" y2="215"/>
+      </g>
+      <text x="172" y="210" font-family="JetBrains Mono,monospace" font-size="13" fill="#7A8794" font-weight="700">F₃</text>
+      <text x="422" y="210" font-family="JetBrains Mono,monospace" font-size="13" fill="#7A8794" font-weight="700">F₄</text>
+
+      <line x1="530" y1="150" x2="530" y2="280" stroke="#EF9A21" stroke-width="2"/>
+      <path d="M525 155 L530 148 L535 155M525 275 L530 282 L535 275" stroke="#EF9A21" stroke-width="2" fill="none"/>
+      <text x="540" y="220" font-family="JetBrains Mono,monospace" font-size="14" fill="#B87113" font-weight="700">h</text>
+      <text x="140" y="76" font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#12385C" font-style="italic">líquido de densidade μ_L</text>
+    </svg>
+    <figcaption>O líquido comprime <strong>todas</strong> as faces do cilindro. As forças laterais
+    F₃ e F₄ agem na <em>mesma profundidade</em> e se cancelam. Já F₂ (embaixo) é maior que F₁
+    (em cima), porque a pressão cresce com a profundidade — e é essa diferença que
+    <strong>é</strong> o empuxo.</figcaption>
+  </figure>
+
+  <div class="scheme">Área da secção transversal do cilindro = A
+
+  F₂ − F₁ = (p₂ − p₁) · A                    ← definição de pressão
+                ↓ usando <span class="b">Lei de Stevin</span>: p₂ − p₁ = μ_L · g · h
+  F₂ − F₁ = μ_L · g · h · A
+                ↓ mas <span class="c">h · A = V_imerso</span>
+  F₂ − F₁ = μ_L · g · V_i
+                ↓ e <span class="c">μ_L · V_i = m_L</span> (massa de líquido que ocuparia esse volume)
+  <span class="a">F₂ − F₁ = m_L · g = PESO DO LÍQUIDO DESLOCADO</span></div>
+
+  <div class="fb">
+    <span class="lbl">Lei de Arquimedes (séc. III a.C.)</span>
+    E = P<sub>fluido deslocado</sub> = μ<sub>fluido</sub> · V<sub>imerso</sub> · g
+    <span class="sm">Quando um sólido é mergulhado <strong>total ou parcialmente</strong> num fluido
+    homogêneo em equilíbrio, ele fica sujeito a uma força chamada <strong>empuxo</strong>, de
+    <strong>intensidade</strong> igual ao peso do fluido deslocado, <strong>direção</strong> vertical
+    e <strong>sentido</strong> de baixo para cima.</span>
+  </div>
+
+  <h4>A ponte com o seu caderno</h4>
+  <p>Sua página de empuxo escreve exatamente essa cadeia, em três linhas:</p>
+  <div class="scheme"><span class="b">Empuxo = Peso líquido deslocado</span>
+   →  E = m_líquido · g
+   →  E = μ_líquido deslocado · V_líquido deslocado · g
+   →  <span class="a">E = μ_fluido · V_i · g</span>
+
+E ao lado, a identidade que fecha tudo:
+   <span class="c">Volume líquido deslocado = Volume imerso</span></div>
+
+  <div class="box b-key">
+    <span class="tag">A frase que resolve metade das questões</span>
+    <p style="margin-bottom:0"><strong>Volume deslocado = volume imerso.</strong> Não é o volume do
+    corpo. Se o corpo flutua com 60% do volume submerso, o volume deslocado é 60% do volume dele —
+    e o empuxo é calculado com esses 60%. É a distinção mais cobrada do capítulo inteiro.</p>
+  </div>
+
+  <h3>3.3 · As quatro observações que ninguém lê (e caem)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Nota</th><th>Conteúdo</th><th>Por que importa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td>
+        <td>O ponto de aplicação do empuxo é o <strong>centro de gravidade da porção de fluido
+        deslocada</strong> (o "centro de carena").</td>
+        <td>Não é o centro de massa do corpo. É o que explica a estabilidade de um barco: quando
+        ele inclina, o centro de carena se desloca e cria um torque que o endireita.</td></tr>
+      <tr><td><strong>2</strong></td>
+        <td>Vale com o sólido em <strong>dois fluidos ao mesmo tempo</strong>:
+        <span class="f">E = E<sub>A</sub> + E<sub>B</sub> = μ<sub>A</sub>V<sub>A</sub>g + μ<sub>B</sub>V<sub>B</sub>g</span></td>
+        <td>Cada fluido contribui com o empuxo relativo ao volume nele imerso. Cai na Q9 da sua
+        lista (líquidos imiscíveis).</td></tr>
+      <tr><td><strong>3</strong></td>
+        <td><strong>Não</strong> se aplica quando o fluido <strong>não banha a face inferior</strong>
+        do sólido (bloco grudado no fundo, sem água por baixo).</td>
+        <td>Sem F₂, não há diferença de pressão para cima. A força resultante passa a ser
+        <span class="f">F = p·A = (p₀ + μgh)·A</span>, <strong>para baixo</strong>.</td></tr>
+      <tr><td><strong>4</strong></td>
+        <td>Vale tanto para o sólido <strong>totalmente imerso</strong> quanto
+        <strong>flutuando</strong>.</td>
+        <td>A fórmula é a mesma; o que muda é <em>quanto</em> vale V<sub>i</sub>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-trap">
+    <span class="tag">Pegadinha nº 4 — o empuxo não depende da profundidade</span>
+    <p>Olhe a dedução: o <span class="f">h</span> que sobrevive é a <strong>altura do corpo</strong>,
+    não a distância até a superfície. Levar o mesmo bloco de 1 m para 100 m de profundidade
+    <strong>não muda</strong> o empuxo (num líquido homogêneo e incompressível).</p>
+    <p style="margin-bottom:0"><strong>Do que o empuxo depende, então?</strong> De três coisas, e
+    só: <strong>densidade do fluido</strong>, <strong>volume imerso</strong> e <strong>g</strong>.
+    Não depende da massa do corpo, nem do material, nem da profundidade, nem do formato.</p>
+  </div>
+
+  <h3>3.4 · Flutuação — a fórmula que economiza tempo</h3>
+  <p>Se um sólido <strong>flutua em equilíbrio</strong>, então só há duas forças e elas se anulam
+  (estática de novo!):</p>
+
+  <div class="scheme"><span class="b">E = P</span>
+  ↓
+μ_L · V_i · g = μ_S · V · g          ← V = volume TOTAL do sólido
+  ↓
+       <span class="a">μ_S / μ_L = V_i / V</span></div>
+
+  <div class="fb">
+    <span class="lbl">Fração imersa</span>
+    <span class="frac"><span class="num">V<sub>imerso</sub></span><span class="den">V<sub>total</sub></span></span>
+    &nbsp;=&nbsp;
+    <span class="frac"><span class="num">μ<sub>sólido</sub></span><span class="den">μ<sub>líquido</sub></span></span>
+    <span class="sm">"A densidade do sólido, <strong>em relação ao líquido</strong>, é igual à
+    fração do sólido que fica imersa." Se um corpo boia com 80% submerso, sua densidade é 80% da
+    do líquido. Direto assim.</span>
+  </div>
+
+  <div class="box b-prova">
+    <span class="tag">Aplicação imediata — o iceberg</span>
+    <p style="margin-bottom:0">Gelo tem μ ≈ 0,92 g/cm³; água do mar, ≈ 1,03 g/cm³. Logo
+    V<sub>i</sub>/V ≈ 0,92/1,03 ≈ <strong>0,89</strong>: cerca de <strong>89% do iceberg fica
+    submerso</strong> e só 11% aparece. Daí a expressão "a ponta do iceberg". Esse número já foi
+    questão de ENEM.</p>
+  </div>
+
+  <h3>3.5 · Peso aparente</h3>
+  <p>Quando você segura uma pedra dentro d'água, ela parece mais leve. O dinamômetro registra a
+  diferença:</p>
+
+  <div class="fb">
+    <span class="lbl">Definição</span>
+    P<sub>ap</sub> = P − E
+  </div>
+
+  <p>Substituindo <span class="f">P = μ<sub>S</sub>Vg</span> e
+  <span class="f">E = μ<sub>L</sub>Vg</span> (sólido <strong>totalmente</strong> imerso), sai a
+  forma elegante do seu material:</p>
+
+  <div class="fb">
+    <span class="lbl">Peso aparente em função das densidades</span>
+    P<sub>ap</sub> = P · ( <span class="frac"><span class="num">μ<sub>S</sub> − μ<sub>L</sub></span><span class="den">μ<sub>S</sub></span></span> )
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Caso</th><th>Sinal de P<sub>ap</sub></th><th>O que acontece</th></tr></thead>
+    <tbody>
+      <tr><td><span class="f">μ<sub>S</sub> &gt; μ<sub>L</sub></span></td>
+        <td>P<sub>ap</sub> &gt; 0</td><td>O sólido <strong>afunda</strong>.</td></tr>
+      <tr><td><span class="f">μ<sub>S</sub> &lt; μ<sub>L</sub></span></td>
+        <td>P<sub>ap</sub> &lt; 0</td><td>O sólido <strong>aflora</strong> (sobe até flutuar).</td></tr>
+      <tr><td><span class="f">μ<sub>S</sub> = μ<sub>L</sub></span></td>
+        <td>P<sub>ap</sub> = 0</td>
+        <td><strong>Equilíbrio em qualquer posição</strong> dentro do líquido — flutuabilidade
+        neutra. É o estado que o submarino busca.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>3.6 · Aceleração dentro do líquido</h3>
+  <p>E se o corpo <strong>não</strong> estiver em equilíbrio? Aí a 2ª Lei de Newton entra:</p>
+  <div class="scheme">P − E = m·a
+   ↓
+μ_S·V·g − μ_L·V·g = μ_S·V·a
+   ↓  (cancela V)
+   <span class="a">a = ( (μ_S − μ_L) / μ_S ) · g</span></div>
+
+  <div class="tw"><table>
+    <thead><tr><th>Condição</th><th>Aceleração</th><th>Movimento</th></tr></thead>
+    <tbody>
+      <tr><td>μ<sub>S</sub> = μ<sub>L</sub></td><td>a = 0</td><td>MRU (ou repouso)</td></tr>
+      <tr><td>μ<sub>S</sub> &gt; μ<sub>L</sub></td><td>a &gt; 0, <strong>para baixo</strong></td><td>Afunda acelerando</td></tr>
+      <tr><td>μ<sub>S</sub> &lt; μ<sub>L</sub></td><td>a &lt; 0, <strong>para cima</strong></td><td>Sobe acelerando</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-comp">
+    <span class="tag">Complemento para melhor compreensão — os submarinos e os peixes</span>
+    <p>Sua lista dedica duas páginas a isso, e vale entender o mecanismo:</p>
+    <ul style="margin-bottom:0">
+      <li><strong>Submarino:</strong> tem <em>tanques de lastro</em>. Na superfície estão cheios de
+      ar (densidade média baixa → flutua). Abrindo válvulas, entra água, a
+      <strong>massa aumenta com o volume constante</strong> → densidade média sobe → afunda. Repare:
+      o empuxo <em>não muda</em> (o volume externo é o mesmo); quem muda é o <strong>peso</strong>.</li>
+      <li><strong>Peixe:</strong> tem <em>bexiga natatória</em>, uma bolsa de gás de parede flexível.
+      Aqui é o contrário: a <strong>massa é praticamente constante e o volume muda</strong>. Bexiga
+      expandida → mais volume → mais empuxo → sobe. Bexiga contraída → desce.</li>
+      <li><strong>Detalhe fino da lista:</strong> água mais fria é mais densa → empuxo maior. Por
+      isso a temperatura do mar entra no cálculo de lastro de um submarino real.</li>
+    </ul>
+  </div>
+
+  <h3>3.7 · Exercícios resolvidos — Lista 07</h3>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q1</span><span class="t">VUNESP-Claretiano 2023 · a mesma bola em dois líquidos</span></div>
+    <div class="ex-b">
+      <p>Uma bola de madeira flutua na <strong>água</strong> com 60% do volume submerso; em um
+      líquido desconhecido, flutua com <strong>40%</strong> submerso. Sendo
+      <span class="f">μ<sub>água</sub> = 1,0 g/cm³</span>, qual a densidade do líquido?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>Pela fração imersa, na água: <span class="f">μ<sub>B</sub>/μ<sub>a</sub> = 0,60</span> (1)</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>No líquido desconhecido: <span class="f">μ<sub>B</sub>/μ<sub>L</sub> = 0,40</span> (2)</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p><strong>Divida (1) por (2)</strong> — a densidade da bola cancela:</p>
+          <p><span class="f">μ<sub>L</sub>/μ<sub>a</sub> = 0,60/0,40 = 1,5</span></p>
+          <span class="ans">μ<sub>L</sub> = 1,5 g/cm³ &nbsp;·&nbsp; Alternativa B</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Técnica-chave:</strong> quando o
+      <em>mesmo</em> corpo aparece em duas situações, monte as duas relações e
+      <strong>divida uma pela outra</strong>. O que é comum some. Esse truque resolve a Q1 e a Q2 da
+      lista sem nenhuma conta pesada.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q2</span><span class="t">VUNESP-FAMERP 2023 · a densidade da maçã sem balança</span></div>
+    <div class="ex-b">
+      <p>400 mL de água num recipiente graduado. Com a maçã <strong>flutuando</strong>, o nível vai
+      a 520 mL. <strong>Afundando</strong> a maçã totalmente, vai a 550 mL. Com
+      <span class="f">μ<sub>água</sub> = 1,0 g/mL</span>, qual a densidade da maçã?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>Flutuando</strong>, o aumento de nível é o volume <em>imerso</em>:</p>
+          <p>520 − 400 = <span class="f">V<sub>i</sub> = 120 mL</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><strong>Totalmente submersa</strong>, o aumento é o volume <em>total</em>:</p>
+          <p>550 − 400 = <span class="f">V<sub>T</sub> = 150 mL</span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>Fração imersa: <span class="f">μ<sub>M</sub>/μ<sub>a</sub> = V<sub>i</sub>/V<sub>T</sub> = 120/150 = 0,80</span></p>
+          <span class="ans">μ<sub>M</sub> = 0,80 g/mL &nbsp;·&nbsp; Alternativa C</span></div></div>
+      </div>
+      <div class="box b-key" style="margin-top:1.1rem">
+        <span class="tag">A ideia genial da questão</span>
+        <p style="margin-bottom:0">É <strong>literalmente o método de Arquimedes</strong>: medir
+        volume por deslocamento de água, sem precisar de balança nem de régua. As duas medidas
+        (flutuando e afundada) dão V<sub>i</sub> e V<sub>T</sub>, e a razão entre elas <strong>é</strong>
+        a densidade relativa. Guarde este protocolo — ele reaparece em versões diferentes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q3</span><span class="t">Santa Casa 2023 · a esfera oca de ferro</span></div>
+    <div class="ex-b">
+      <p>Esfera <strong>oca</strong> de ferro, peso <span class="f">7,8 N</span>, totalmente
+      submersa, sujeita a empuxo de <span class="f">3,0 N</span>. Com
+      <span class="f">μ<sub>água</sub> = 1,0·10³ kg/m³</span>,
+      <span class="f">μ<sub>ferro</sub> = 7,8·10³ kg/m³</span> e <span class="f">g = 10 m/s²</span>,
+      qual o volume da parte oca?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>O empuxo dá o volume EXTERNO</strong> (é ele que desloca água):</p>
+          <p>3,0 = 1,0·10³ · V<sub>ext</sub> · 10 → <span class="f">V<sub>ext</sub> = 3,0·10⁻⁴ m³</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><strong>O peso dá o volume de FERRO</strong> (é ele que tem massa):</p>
+          <p>7,8 = 7,8·10³ · V<sub>ferro</sub> · 10 → <span class="f">V<sub>ferro</sub> = 1,0·10⁻⁴ m³</span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>V<sub>oco</sub> = 3,0·10⁻⁴ − 1,0·10⁻⁴ = 2,0·10⁻⁴ m³</p>
+          <p>Convertendo: 1 m³ = 10⁶ cm³ → 2,0·10⁻⁴ · 10⁶</p>
+          <span class="ans">V<sub>oco</sub> = 200 cm³ &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <div class="box b-trap" style="margin-top:1.1rem">
+        <span class="tag">A pegadinha que define a questão</span>
+        <p style="margin-bottom:0">Existem <strong>dois volumes diferentes</strong> na mesma esfera,
+        e é obrigatório separá-los: o <strong>externo</strong> (que desloca água → empuxo) e o
+        <strong>de material</strong> (que tem massa → peso). Quem usa um só volume nas duas contas
+        não fecha o problema. E cuidado com a conversão: <strong>1 m³ = 10⁶ cm³</strong>, não 10³.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q4</span><span class="t">VUNESP-UNICEUBE 2023 · o super-herói e o submarino</span></div>
+    <div class="ex-b">
+      <p>Submarino de volume <span class="f">4,0·10³ m³</span> e massa
+      <span class="f">5,0·10³ t</span>, totalmente submerso, empurrado para cima com aceleração
+      constante de <span class="f">1,0 m/s²</span>. Com
+      <span class="f">μ<sub>mar</sub> = 1,2·10³ kg/m³</span> e <span class="f">g = 10 m/s²</span>,
+      qual a força do herói?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>PFD com três forças</strong> (F e E para cima, P para baixo):</p>
+          <p><span class="f">F + E − P = m·a</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>m = 5,0·10³ t = <strong>5,0·10⁶ kg</strong> &nbsp;→&nbsp;
+          P = 5,0·10⁶ · 10 = <span class="f">5,0·10⁷ N</span></p>
+          <p>E = 1,2·10³ · 4,0·10³ · 10 = <span class="f">4,8·10⁷ N</span></p>
+          <p>m·a = 5,0·10⁶ · 1,0 = <span class="f">5,0·10⁶ N</span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>F = m·a + P − E = 5,0·10⁶ + 5,0·10⁷ − 4,8·10⁷</p>
+          <p>F = 5,0·10⁶ + 2,0·10⁶</p>
+          <span class="ans">F = 7,0 × 10⁶ N &nbsp;·&nbsp; Alternativa E</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Atenção às unidades:</strong> a conversão
+      <strong>1 t = 10³ kg</strong> aparece duas vezes e é onde a questão derruba gente. E note que
+      o empuxo tira <strong>96%</strong> do peso — o herói só precisa vencer os 4% restantes mais a
+      aceleração.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q5</span><span class="t">VUNESP-UNIFACEF 2023 · o cubo de madeira</span></div>
+    <div class="ex-b">
+      <p>Cubo homogêneo de madeira, aresta <strong>40 cm</strong>, flutua com a face superior
+      <strong>16 cm acima</strong> da água. Com <span class="f">μ<sub>a</sub> = 1,0·10³ kg/m³</span>,
+      qual a densidade do cubo?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>Altura imersa: <span class="f">h<sub>i</sub> = 40 − 16 = 24 cm</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>E = P → <span class="f">μ<sub>a</sub>·A·h<sub>i</sub>·g = μ<sub>M</sub>·A·h·g</span>.
+          A <strong>área da base A e o g cancelam</strong>:</p>
+          <p><span class="f">μ<sub>a</sub>·h<sub>i</sub> = μ<sub>M</sub>·h</span> →
+          1,0·10³ · 24 = μ<sub>M</sub> · 40</p>
+          <span class="ans">μ<sub>M</sub> = 6,0 × 10² kg/m³ &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Simplificação de ouro:</strong> em prismas
+      e cilindros de base uniforme, <span class="f">V<sub>i</sub>/V = h<sub>i</sub>/h</span>. Você
+      pode trabalhar direto com <strong>alturas</strong>, sem calcular volume nenhum — e sem
+      converter cm para m, porque é razão.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q6</span><span class="t">UNIP · a esfera que descansa no fundo</span></div>
+    <div class="ex-b">
+      <p>Uma esfera de peso <strong>12,0 N</strong> é colocada num recipiente com "ladrão", e
+      escoa <strong>1,0 kg</strong> de água. Com <span class="f">g = 10,0 m/s²</span>, qual a força
+      que o fundo aplica na esfera?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>O empuxo é o <strong>peso da água deslocada</strong> — e o "ladrão" entregou essa massa
+          de bandeja:</p>
+          <p><span class="f">E = m·g = 1,0 · 10 = 10,0 N</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>A esfera está em <strong>repouso</strong> no fundo. Três forças: E e F (normal do fundo)
+          para cima, P para baixo:</p>
+          <p><span class="f">E + F = P</span> → 10,0 + F = 12,0</p>
+          <span class="ans">F = 2,0 N &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Por que essa questão é elegante:</strong>
+      você nunca precisa saber o volume nem a densidade da esfera. O "ladrão" mede o empuxo
+      diretamente. E note que a normal do fundo vale exatamente o <strong>peso aparente</strong>.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q7</span><span class="t">UFRJ · a esfera cortada ao meio (discursiva)</span></div>
+    <div class="ex-b">
+      <p>Uma esfera maciça flutua; o nível fica na altura h. Corta-se a esfera em dois pedaços que,
+      recolocados, também flutuam. O novo nível h' é maior, igual ou menor que h?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>Em ambos os casos, o equilíbrio exige que o <strong>empuxo total</strong> seja igual ao
+          <strong>peso total</strong>.</p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>O peso da esfera inteira é igual à soma dos pesos das duas partes (cortar não cria nem
+          destrói matéria). Logo o <strong>empuxo total é o mesmo</strong>:</p>
+          <p><span class="f">E = P<sub>total</sub> = μ<sub>L</sub>·V<sub>i</sub>·g</span> → o
+          <strong>volume imerso é o mesmo</strong>.</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>Sendo A a área da base do recipiente:
+          <span class="f">A·h = V<sub>líquido</sub> + V<sub>imerso</sub></span>. Nem o volume de
+          líquido nem o volume imerso mudaram:</p>
+          <span class="ans">h' = h</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Perfil de questão:</strong> discursiva
+      conceitual, sem número nenhum. FUVEST e UNICAMP adoram esse formato. A resposta se sustenta
+      inteiramente na frase <em>"o empuxo é o peso do fluido deslocado"</em>.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q8</span><span class="t">UFCG-PB · densidade pelo peso aparente</span></div>
+    <div class="ex-b">
+      <p>Peso real <span class="f">3,0·10⁻¹ N</span>; peso aparente na água
+      <span class="f">2,6·10⁻¹ N</span>; <span class="f">μ<sub>água</sub> = 1,0·10³ kg/m³</span>.
+      Qual a densidade do corpo?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><span class="f">E = P − P<sub>ap</sub></span> = 3,0·10⁻¹ − 2,6·10⁻¹ =
+          <span class="f">0,4·10⁻¹ N</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>Como o corpo está totalmente imerso, <strong>o mesmo V</strong> aparece nos dois:</p>
+          <p><span class="f">P/E = (μ<sub>C</sub>Vg)/(μ<sub>L</sub>Vg) = μ<sub>C</sub>/μ<sub>L</sub></span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>3,0·10⁻¹ / 0,4·10⁻¹ = 7,5 = μ<sub>C</sub> / 1,0·10³</p>
+          <span class="ans">μ<sub>C</sub> = 7,5 × 10³ kg/m³ &nbsp;·&nbsp; Alternativa D</span></div></div>
+      </div>
+      <div class="box b-prova" style="margin-top:1.1rem">
+        <span class="tag">Fórmula pronta que vale memorizar</span>
+        <p style="margin-bottom:0"><span class="f">μ<sub>corpo</sub> = μ<sub>líquido</sub> · P / (P − P<sub>ap</sub>)</span>
+        — é o método clássico de determinar densidade com um dinamômetro e um copo d'água. É,
+        literalmente, o problema da coroa do rei Hierão que Arquimedes resolveu.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Q9</span><span class="t">Exame Nacional de Portugal · cubo entre dois líquidos</span></div>
+    <div class="ex-b">
+      <p>Cubo maciço de aresta <span class="f">4,0 cm</span> e densidade
+      <span class="f">8,5 g/cm³</span>, suspenso por um dinamômetro, com <strong>metade do volume
+      em A</strong> (μ<sub>A</sub> = 1,2 g/cm³) e <strong>metade em B</strong>
+      (μ<sub>B</sub> = 0,8 g/cm³). <span class="f">g = 10 m/s²</span>. Represente as forças e
+      determine a indicação do dinamômetro.</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">a</span><div class="v">
+          <p><strong>Quatro forças atuam no cubo:</strong></p>
+          <ul style="margin-bottom:0">
+            <li><span class="f">P⃗</span> — peso, aplicado pela Terra, para baixo</li>
+            <li><span class="f">T⃗</span> — tração do fio, para cima</li>
+            <li><span class="f">E⃗<sub>A</sub></span> — empuxo do líquido A, para cima</li>
+            <li><span class="f">E⃗<sub>B</sub></span> — empuxo do líquido B, para cima</li>
+          </ul></div></div>
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>V = (4,0)³ = 64 cm³ = 64·10⁻⁶ m³. Metade em cada: <strong>32·10⁻⁶ m³</strong>.</p>
+          <p>P = 8,5·10³ · 64·10⁻⁶ · 10 = <span class="f">5,44 N</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p>E<sub>A</sub> = 1,2·10³ · 32·10⁻⁶ · 10 = <span class="f">0,384 N</span></p>
+          <p>E<sub>B</sub> = 0,8·10³ · 32·10⁻⁶ · 10 = <span class="f">0,256 N</span></p></div></div>
+        <div class="step"><span class="k">b</span><div class="v">
+          <p>Equilíbrio: <span class="f">E<sub>A</sub> + E<sub>B</sub> + T = P</span></p>
+          <p>0,384 + 0,256 + T = 5,44 → 0,64 + T = 5,44</p>
+          <span class="ans">T = 4,8 N — é o que o dinamômetro indica</span></div></div>
+      </div>
+      <div class="box b-trap" style="margin-top:1.1rem">
+        <span class="tag">Duas armadilhas na mesma questão</span>
+        <p style="margin-bottom:0"><strong>(1)</strong> Cada empuxo usa <em>só</em> o volume imerso
+        <em>naquele</em> líquido — metade, não o volume todo. <strong>(2)</strong> A conversão
+        g/cm³ → kg/m³ multiplica por <strong>10³</strong>, e cm³ → m³ multiplica por
+        <strong>10⁻⁶</strong>. Um deslize aqui erra a resposta por três ordens de grandeza.
+        <strong>Alternativa:</strong> trabalhe tudo em CGS (g, cm, cm³) e converta só no final.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>3.8 · Pegadinhas e o que mais cai — Arquimedes</h3>
+  <div class="box b-trap">
+    <span class="tag">Erros que mais custam pontos</span>
+    <ol style="margin-bottom:0">
+      <li><strong>Usar V<sub>total</sub> no lugar de V<sub>imerso</sub>.</strong> Se o corpo flutua,
+      esses volumes são <em>diferentes</em>. Erro nº 1 do capítulo.</li>
+      <li><strong>Colocar a densidade do corpo na fórmula do empuxo.</strong>
+      <span class="f">E = μ<sub>FLUIDO</sub>·V<sub>i</sub>·g</span>. Sempre a densidade do
+      <em>fluido</em>.</li>
+      <li><strong>Achar que empuxo cresce com a profundidade.</strong> Não cresce (fluido homogêneo).</li>
+      <li><strong>Esquecer a normal.</strong> Corpo apoiado no fundo tem <strong>três</strong>
+      forças: P, E e N.</li>
+      <li><strong>Conversões.</strong> 1 g/cm³ = 10³ kg/m³ · 1 m³ = 10⁶ cm³ · 1 L = 1 dm³ = 10³ cm³
+      · 1 t = 10³ kg. Metade dos erros de gabarito são daqui.</li>
+      <li><strong>Somar empuxo do ar sem necessidade.</strong> Normalmente é desprezível. Só entre
+      nele se o enunciado mandar.</li>
+      <li><strong>Aplicar Arquimedes quando o fluido não banha a face inferior</strong> (Nota 3).
+      Nesse caso a resultante é <em>para baixo</em>.</li>
+    </ol>
+  </div>
+
+  <div class="box b-prova">
+    <span class="tag">O que mais cai em prova</span>
+    <ul style="margin-bottom:0">
+      <li><strong>Fração imersa</strong> (μ<sub>S</sub>/μ<sub>L</sub> = V<sub>i</sub>/V) — de longe
+      o formato mais frequente, e o mais rápido de resolver.</li>
+      <li><strong>Peso aparente</strong> com dinamômetro — o "problema da coroa".</li>
+      <li><strong>Corpo oco</strong> — separar volume externo de volume de material.</li>
+      <li><strong>Submarinos, balões e icebergs</strong> — questões contextualizadas de ENEM.</li>
+      <li><strong>Discursivas conceituais</strong> — o gelo que derrete no copo (o nível
+      <strong>não muda</strong>, pelo mesmo argumento da Q7), a esfera cortada, o barco que joga
+      pedras na água.</li>
+    </ul>
+  </div>
+
+  <h3>3.9 · Vídeos completos — Arquimedes</h3>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=n5_qJ2cIr9s" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Empuxo — Teorema de Arquimedes · Hidrostática, Aula 4</span>
+        <span class="ch">Prof. Marcelo Boaro</span>
+        <span class="ds">Faz a dedução completa a partir da diferença de pressões, exatamente como
+        a sua Lista 07. É a aula mais alinhada ao seu material.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=57qs91GBscU" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Empuxo e o Princípio de Arquimedes</span>
+        <span class="ch">Ciência Todo Dia</span>
+        <span class="ds">Aula conceitual com animação: por que icebergs flutuam, por que barcos não
+        afundam e como medir volume sem régua. Excelente para construir intuição antes das contas.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=Wit0of_vubU" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Empuxo (Teorema de Arquimedes) — resumo para o ENEM</span>
+        <span class="ch">Descomplica</span>
+        <span class="ds">Revisão objetiva com foco no estilo ENEM. Bom para rodar na véspera,
+        depois de já ter estudado a teoria.</span>
+      </span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- ============================== GASES ============================== -->
+<section id="gases">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="sec-num">Assunto 04</span>
+    <h2>Gases perfeitos</h2>
+    <p class="sec-lead">A equação de Clapeyron, a lei geral, as três transformações particulares —
+    e a razão pela qual a temperatura <strong>tem</strong> que estar em Kelvin.</p>
+  </div>
+
+  <h3>4.1 · O que é um "gás perfeito"</h3>
+  <p>Seu caderno registra o nome — <em class="hl">Gases Perfeitos</em> — e vai direto para a
+  equação. Vale saber o que está sendo assumido, porque é isso que separa questão fácil de questão
+  de banca dura.</p>
+
+  <div class="box b-comp">
+    <span class="tag">Complemento para melhor compreensão — as três hipóteses do modelo</span>
+    <ol>
+      <li><strong>As moléculas são pontuais.</strong> O volume ocupado por elas é desprezível diante
+      do volume do recipiente — o gás é quase todo <em>vazio</em>.</li>
+      <li><strong>Não há forças de interação à distância</strong> entre as moléculas (nem atração
+      nem repulsão), exceto no instante do choque.</li>
+      <li><strong>Os choques são perfeitamente elásticos</strong> — nem entre moléculas nem com as
+      paredes se perde energia cinética. Por isso o gás nunca "para sozinho".</li>
+    </ol>
+    <p style="margin-bottom:0"><strong>Quando um gás real se comporta como ideal?</strong> Em
+    <strong>baixas pressões</strong> (moléculas longe umas das outras) e <strong>altas
+    temperaturas</strong> (energia cinética muito maior que qualquer atração). Longe da liquefação,
+    portanto. É por isso que o ar da sala é bem descrito pelo modelo, e o vapor prestes a condensar
+    não é. Os termos <em>gás ideal</em>, <em>gás perfeito</em> e <em>gás de Clapeyron</em> são
+    sinônimos no Ensino Médio.</p>
+  </div>
+
+  <h3>4.2 · Variáveis de estado</h3>
+  <p>Seu caderno anota, ao lado do desenho do cubo com moléculas:
+  <em class="hl">"Variáveis Macroscópicas ou Variáveis de Estado"</em>. São as grandezas que
+  descrevem o gás <strong>como um todo</strong>, sem falar de molécula nenhuma:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Símbolo</th><th>Grandeza</th><th>Unidades usuais</th><th>Observação do caderno</th></tr></thead>
+    <tbody>
+      <tr><td><span class="f">p</span></td><td>Pressão</td><td>Pa ou atm</td>
+        <td>1 atm ≈ 1,0·10⁵ Pa</td></tr>
+      <tr><td><span class="f">V</span></td><td>Volume</td><td>m³ ou L</td>
+        <td>1 m³ = 10³ L</td></tr>
+      <tr><td><span class="f">T</span></td><td>Temperatura <strong>absoluta</strong></td><td>K</td>
+        <td><strong>"Sempre em Kelvin"</strong> — destaque em vermelho no seu caderno</td></tr>
+      <tr><td><span class="f">n</span></td><td>Número de mols</td><td>mol</td>
+        <td>É a "quantidade de gás"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.3 · N, n e o mol — a distinção que seu caderno faz</h3>
+  <p>Duas letras parecidas, dois significados completamente diferentes:</p>
+
+  <div class="scheme"><span class="b">N</span> : número de MOLÉCULAS        →  um número gigantesco (10²³ ...)
+<span class="b">n</span> : número de MOLS de moléculas →  um número pequeno (1, 2, 0,5 ...)
+
+Ligação entre os dois:
+
+      <span class="a">N = n · N_A</span>     com   <span class="c">N_A = 6 · 10²³ moléculas/mol</span>
+
+Ou, como está no seu caderno:   n mols  →  n · (6·10²³) moléculas</div>
+
+  <div class="box b-comp">
+    <span class="tag">Complemento para melhor compreensão — o que é um mol</span>
+    <p style="margin-bottom:0">Mol é apenas um <strong>nome de quantidade</strong>, como "dúzia" ou
+    "centena" — só que enorme. Uma dúzia são 12 unidades; um mol são
+    <strong>6,0·10²³ unidades</strong> (número de Avogadro). A química escolheu esse número
+    específico para que <em>um mol de qualquer substância tenha massa em gramas igual à sua massa
+    molar</em>. É isso que torna a próxima fórmula possível.</p>
+  </div>
+
+  <div class="fb">
+    <span class="lbl">Número de mols a partir da massa</span>
+    n = <span class="frac"><span class="num">m</span><span class="den">MM</span></span>
+    <span class="sm"><strong>m</strong> = massa real (a que a balança mede, em g) ·
+    <strong>MM</strong> = massa molar, lida na <strong>tabela periódica</strong> (em g/mol) —
+    exatamente como seu caderno anota.</span>
+  </div>
+
+  <p><strong>Exemplo:</strong> 88 g de CO₂. A massa molar do CO₂ é 12 + 2·16 = 44 g/mol.
+  Logo <span class="f">n = 88/44 = 2 mol</span> — e, se a questão pedir,
+  <span class="f">N = 2 · 6·10²³ = 1,2·10²⁴ moléculas</span>.</p>
+
+  <h3>4.4 · Temperatura absoluta — por que Kelvin, sempre</h3>
+  <p>Seu caderno destaca as conversões dentro de balões:</p>
+
+  <div class="grid2">
+    <div class="card card--red">
+      <h4>Celsius ↔ Kelvin</h4>
+      <div class="fb" style="margin:.6rem 0;font-size:1rem">T<sub>K</sub> = θ<sub>°C</sub> + 273</div>
+      <div class="fb" style="margin:.6rem 0;font-size:1rem">θ<sub>°C</sub> = T<sub>K</sub> − 273</div>
+      <p style="font-size:.88rem;margin-bottom:0">É uma <strong>translação</strong>: os intervalos
+      são iguais (1 °C de variação = 1 K de variação), só a origem muda.</p>
+    </div>
+    <div class="card card--marker">
+      <h4>Celsius ↔ Fahrenheit</h4>
+      <div class="fb" style="margin:.6rem 0;font-size:1rem">
+        <span class="frac"><span class="num">θ<sub>°C</sub></span><span class="den">5</span></span>
+        &nbsp;=&nbsp;
+        <span class="frac"><span class="num">θ<sub>°F</sub> − 32</span><span class="den">9</span></span>
+      </div>
+      <p style="font-size:.88rem;margin-bottom:0">Aqui há <strong>escala e translação</strong>: os
+      intervalos são diferentes (5 °C ↔ 9 °F). Por isso não basta somar um número.</p>
+    </div>
+  </div>
+
+  <div class="box b-trap">
+    <span class="tag">Pegadinha nº 5 — a mais fatal de todo o capítulo</span>
+    <p><strong>Por que a temperatura tem que estar em Kelvin?</strong> Porque na equação
+    <span class="f">pV = nRT</span> a temperatura aparece <strong>multiplicando</strong>, e nas leis
+    das transformações aparece <strong>dividindo</strong>. Isso só faz sentido se T for
+    <strong>proporcional à agitação real</strong> das moléculas — e é isso que a escala absoluta
+    garante: <strong>0 K = agitação nula</strong>.</p>
+    <p style="margin-bottom:0">Já 0 °C <strong>não</strong> é ausência de agitação — é só a
+    temperatura de fusão do gelo. Usar Celsius produz absurdos imediatos: um gás a 0 °C teria
+    "pV = 0", e um gás a −20 °C teria temperatura negativa, o que daria volume negativo.
+    <strong>Verifique isso antes de qualquer conta.</strong></p>
+  </div>
+
+  <h3>4.5 · A Equação de Clapeyron</h3>
+  <div class="fb">
+    <span class="lbl">Equação de Clapeyron — equação de estado dos gases perfeitos</span>
+    p · V = n · R · T
+    <span class="sm">Vale para <strong>um estado</strong> do gás. Se você conhece três das quatro
+    variáveis, descobre a quarta.</span>
+  </div>
+
+  <p>A constante <span class="f">R</span> é <strong>universal</strong> — vale igual para qualquer
+  gás perfeito. O valor que você usa depende só das unidades:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Valor de R</th><th>p em</th><th>V em</th><th>T em</th><th>Quando usar</th></tr></thead>
+    <tbody>
+      <tr><td><span class="f">0,082</span> atm·L/(mol·K)</td><td>atm</td><td>L</td><td>K</td>
+        <td>Questões de Química e a maioria das de gases</td></tr>
+      <tr><td><span class="f">8,31</span> J/(mol·K)</td><td>Pa</td><td>m³</td><td>K</td>
+        <td>Questões de Física com energia/trabalho no SI</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-trap">
+    <span class="tag">Coerência de unidades</span>
+    <p style="margin-bottom:0">O valor de R <strong>escolhe</strong> as unidades das outras
+    grandezas — não o contrário. Se usar R = 0,082, então p tem que estar em atm e V em litros. Se
+    usar R = 8,31, p em pascal e V em m³. Misturar (R = 0,082 com V em m³) é o erro que mais
+    aparece em correção de prova. <strong>Escolha o R depois de olhar as unidades do enunciado</strong>,
+    não antes.</p>
+  </div>
+
+  <h3>4.6 · A Lei Geral dos Gases</h3>
+  <p>Seu caderno traz, dentro do quadro vermelho à direita, a condição exata em que a lei geral vale:
+  <em class="hl">"quando não injetamos gás e quando não há vazamento de gás"</em>. Ou seja: massa
+  constante, número de mols constante.</p>
+
+  <div class="scheme">Se n é constante e R é constante, então:
+
+      p·V = n·R·T   →   <span class="b">n·R = p·V / T = CONSTANTE</span>
+
+Logo, comparando dois estados quaisquer do MESMO gás:
+
+              <span class="a">p·V / T  =  p₀·V₀ / T₀</span></div>
+
+  <div class="fb">
+    <span class="lbl">Lei Geral dos Gases</span>
+    <span class="frac"><span class="num">p · V</span><span class="den">T</span></span>
+    &nbsp;=&nbsp;
+    <span class="frac"><span class="num">p<sub>0</sub> · V<sub>0</sub></span><span class="den">T<sub>0</sub></span></span>
+    <span class="sm">Compara <strong>dois estados</strong> do mesmo gás, com massa constante. Não
+    precisa de R nem de n.</span>
+  </div>
+
+  <div class="box b-key">
+    <span class="tag">Como escolher entre as duas equações</span>
+    <ul style="margin-bottom:0">
+      <li>O enunciado fala em <strong>massa, mols, moléculas ou massa molar</strong>, ou dá um
+      <strong>único estado</strong>? → <strong>Clapeyron</strong> (<span class="f">pV = nRT</span>).</li>
+      <li>O enunciado dá um estado <strong>inicial e outro final</strong> do mesmo gás, sem falar em
+      quantidade? → <strong>Lei geral</strong> (<span class="f">pV/T = p₀V₀/T₀</span>).</li>
+    </ul>
+  </div>
+
+  <h3>4.7 · As três transformações particulares</h3>
+  <p>Sua última página de caderno lista exatamente as três. Cada uma é a lei geral com uma variável
+  travada:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Transformação</th><th>Constante</th><th>Lei</th><th>Nome histórico</th><th>Leitura física</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Isotérmica</strong></td><td>T</td>
+        <td><span class="f">p·V = p₀·V₀</span></td><td>Lei de Boyle–Mariotte</td>
+        <td>Comprimir a volume menor <strong>aumenta</strong> a pressão, na proporção inversa.</td></tr>
+      <tr><td><strong>Isobárica</strong></td><td>p</td>
+        <td><span class="f">V/T = V₀/T₀</span></td><td>Lei de Charles / Gay-Lussac</td>
+        <td>Aquecer a pressão constante <strong>dilata</strong> o gás proporcionalmente.</td></tr>
+      <tr><td><strong>Isovolumétrica</strong><br><span style="font-size:.85em;color:var(--ink-faint)">= isocórica = isométrica</span></td>
+        <td>V</td><td><span class="f">p/T = p₀/T₀</span></td><td>Lei de Charles</td>
+        <td>Aquecer num recipiente rígido <strong>aumenta a pressão</strong>. É por isso que lata
+        de aerossol no fogo explode.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-note">
+    <span class="tag">Os três nomes do mesmo bicho</span>
+    <p style="margin-bottom:0">Seu caderno agrupa, com chave: <em class="hl">transformações iso —
+    volumétrica / córica / métrica</em>. São <strong>sinônimos</strong> para volume constante:
+    <strong>isovolumétrica</strong>, <strong>isocórica</strong> (do grego <em>chora</em>, espaço) e
+    <strong>isométrica</strong>. As bancas alternam entre os três de propósito. Reconheça os três.</p>
+  </div>
+
+  <h4>Os gráficos — o que a banca realmente quer ver</h4>
+  <figure>
+    <svg viewBox="0 0 700 210" role="img" aria-label="Gráficos das três transformações gasosas">
+      <!-- ISOTÉRMICA -->
+      <g transform="translate(10,10)">
+        <line x1="30" y1="160" x2="195" y2="160" stroke="#7A8794" stroke-width="1.6"/>
+        <line x1="30" y1="160" x2="30" y2="18" stroke="#7A8794" stroke-width="1.6"/>
+        <path d="M52 32 C90 96, 110 118, 188 138" fill="none" stroke="#B03A3A" stroke-width="2.6"/>
+        <path d="M70 55 C104 108, 124 126, 188 148" fill="none" stroke="#B03A3A" stroke-width="1.6" opacity=".45"/>
+        <text x="196" y="176" font-family="JetBrains Mono,monospace" font-size="12" fill="#7A8794">V</text>
+        <text x="16" y="18" font-family="JetBrains Mono,monospace" font-size="12" fill="#7A8794">p</text>
+        <text x="112" y="60" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#B03A3A" font-weight="700">hipérbole</text>
+        <text x="30" y="196" font-family="Hanken Grotesk,sans-serif" font-size="12.5" fill="#12385C" font-weight="700">Isotérmica · p × V</text>
+      </g>
+      <!-- ISOBÁRICA -->
+      <g transform="translate(250,10)">
+        <line x1="30" y1="160" x2="195" y2="160" stroke="#7A8794" stroke-width="1.6"/>
+        <line x1="30" y1="160" x2="30" y2="18" stroke="#7A8794" stroke-width="1.6"/>
+        <line x1="30" y1="160" x2="180" y2="34" stroke="#2C7A5B" stroke-width="2.6"/>
+        <circle cx="30" cy="160" r="3.4" fill="#2C7A5B"/>
+        <text x="196" y="176" font-family="JetBrains Mono,monospace" font-size="12" fill="#7A8794">T (K)</text>
+        <text x="16" y="18" font-family="JetBrains Mono,monospace" font-size="12" fill="#7A8794">V</text>
+        <text x="72" y="72" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#2C7A5B" font-weight="700">reta pela origem</text>
+        <text x="30" y="196" font-family="Hanken Grotesk,sans-serif" font-size="12.5" fill="#12385C" font-weight="700">Isobárica · V × T</text>
+      </g>
+      <!-- ISOVOLUMÉTRICA -->
+      <g transform="translate(490,10)">
+        <line x1="30" y1="160" x2="195" y2="160" stroke="#7A8794" stroke-width="1.6"/>
+        <line x1="30" y1="160" x2="30" y2="18" stroke="#7A8794" stroke-width="1.6"/>
+        <line x1="30" y1="160" x2="180" y2="48" stroke="#1D4E7C" stroke-width="2.6"/>
+        <circle cx="30" cy="160" r="3.4" fill="#1D4E7C"/>
+        <text x="196" y="176" font-family="JetBrains Mono,monospace" font-size="12" fill="#7A8794">T (K)</text>
+        <text x="16" y="18" font-family="JetBrains Mono,monospace" font-size="12" fill="#7A8794">p</text>
+        <text x="66" y="80" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#1D4E7C" font-weight="700">reta pela origem</text>
+        <text x="24" y="196" font-family="Hanken Grotesk,sans-serif" font-size="12.5" fill="#12385C" font-weight="700">Isovolumétrica · p × T</text>
+      </g>
+    </svg>
+    <figcaption>As três assinaturas gráficas. <strong>Isotermas são hipérboles</strong> (p·V = k) —
+    e quanto <em>mais afastada</em> da origem, maior a temperatura. As isóbaras e isócoras são
+    <strong>retas que passam pela origem</strong> — mas <em>somente</em> se o eixo horizontal estiver
+    em <strong>kelvin</strong>. Em °C, elas cortam o eixo em −273.</figcaption>
+  </figure>
+
+  <div class="box b-prova">
+    <span class="tag">O detalhe gráfico que decide questões</span>
+    <p style="margin-bottom:0">Se o gráfico V × θ(°C) for uma reta, ela <strong>não</strong> passa
+    pela origem — ela cruza o eixo da temperatura em <strong>−273 °C</strong>. Esse ponto de
+    encontro é justamente a definição experimental do <strong>zero absoluto</strong>, e já apareceu
+    como questão inteira: "extrapole a reta e determine a temperatura em que o volume se anularia".</p>
+  </div>
+
+  <h3>4.8 · Exemplos resolvidos</h3>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Ex. 1</span><span class="t">Clapeyron a partir da massa</span></div>
+    <div class="ex-b">
+      <p>Um recipiente de <strong>8,2 L</strong> contém <strong>16 g de O₂</strong> (MM = 32 g/mol)
+      a <strong>27 °C</strong>. Qual a pressão, em atm? Use R = 0,082 atm·L/(mol·K).</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p><strong>Converta a temperatura primeiro</strong> — sempre o primeiro passo:</p>
+          <p><span class="f">T = 27 + 273 = 300 K</span></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><span class="f">n = m/MM = 16/32 = 0,5 mol</span></p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p><span class="f">p·V = n·R·T</span> → p · 8,2 = 0,5 · 0,082 · 300</p>
+          <p>p · 8,2 = 12,3</p>
+          <span class="ans">p = 1,5 atm</span></div></div>
+      </div>
+      <p style="margin-top:1rem;margin-bottom:0"><strong>Note:</strong> V já veio em litros e R foi
+      escolhido em atm·L. Coerência resolvida antes de escrever a primeira conta.</p>
+    </div>
+  </div>
+
+  <div class="ex">
+    <div class="ex-h"><span class="n">Ex. 2</span><span class="t">Lei geral — dois estados</span></div>
+    <div class="ex-b">
+      <p>Um gás ocupa <strong>3,0 L</strong> a <strong>2,0 atm</strong> e <strong>27 °C</strong>.
+      É comprimido a <strong>1,0 L</strong> e aquecido a <strong>127 °C</strong>. Qual a nova pressão?</p>
+      <div class="ex-sol">
+        <div class="step"><span class="k">1</span><div class="v">
+          <p>T₀ = 27 + 273 = <strong>300 K</strong> &nbsp;·&nbsp; T = 127 + 273 = <strong>400 K</strong></p></div></div>
+        <div class="step"><span class="k">2</span><div class="v">
+          <p><span class="f">p₀V₀/T₀ = pV/T</span> → (2,0 · 3,0)/300 = (p · 1,0)/400</p></div></div>
+        <div class="step"><span class="k">3</span><div class="v">
+          <p>6,0/300 = 0,02 &nbsp;→&nbsp; p · 1,0 = 0,02 · 400</p>
+          <span class="ans">p = 8,0 atm</span></div></div>
+      </div>
+      <div class="box b-key" style="margin-top:1.1rem">
+        <span class="tag">Confira o resultado pelo sentido físico</span>
+        <p style="margin-bottom:0">O volume caiu para 1/3 (isso <em>tripliza</em> a pressão) e a
+        temperatura subiu de 300 para 400 K, fator 4/3 (isso <em>aumenta</em> mais um pouco):
+        2,0 × 3 × 4/3 = <strong>8,0 atm</strong>. Bate. <strong>Sempre faça essa verificação
+        mental</strong> — comprimir e aquecer só pode aumentar a pressão. Se sua conta der um valor
+        menor, há erro de conta ou de Kelvin.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="box b-comp">
+    <span class="tag">Complemento para melhor compreensão — aprofundamento</span>
+    <p><strong>Trabalho numa transformação isobárica.</strong> Quando o gás se expande empurrando um
+    êmbolo a pressão constante, ele realiza trabalho:</p>
+    <p style="text-align:center"><span class="f">W = p · ΔV = p · (V − V₀)</span></p>
+    <ul style="margin-bottom:0">
+      <li><strong>Expansão</strong> (ΔV &gt; 0) → W &gt; 0: o gás <em>realiza</em> trabalho sobre o meio.</li>
+      <li><strong>Compressão</strong> (ΔV &lt; 0) → W &lt; 0: o meio realiza trabalho <em>sobre</em> o gás.</li>
+      <li>Num diagrama <strong>p × V</strong>, o trabalho é numericamente igual à <strong>área sob a
+      curva</strong> — vale para qualquer transformação, não só a isobárica.</li>
+      <li>Na <strong>isovolumétrica</strong>, ΔV = 0 → <strong>W = 0</strong>. O gás não empurra nada.</li>
+    </ul>
+    <p style="margin-top:.9rem;margin-bottom:0">Isso já é porta de entrada da Termodinâmica (1ª Lei:
+    <span class="f">Q = ΔU + W</span>). Não é obrigatório agora, mas saber que existe evita susto
+    quando o assunto virar.</p>
+  </div>
+
+  <h3>4.9 · Pegadinhas e o que mais cai — Gases</h3>
+  <div class="box b-trap">
+    <span class="tag">Erros que mais custam pontos</span>
+    <ol style="margin-bottom:0">
+      <li><strong>Esquecer o Kelvin.</strong> Campeão absoluto. Antes de tudo:
+      <span class="f">T = θ + 273</span>.</li>
+      <li><strong>Usar a lei geral quando há vazamento ou injeção de gás.</strong> A condição
+      destacada no seu caderno existe por um motivo. Se n muda, só Clapeyron resolve.</li>
+      <li><strong>Misturar unidades com o R.</strong> R = 0,082 pede atm e L; R = 8,31 pede Pa e m³.</li>
+      <li><strong>Confundir N com n.</strong> N conta moléculas; n conta mols. Diferem por 6·10²³.</li>
+      <li><strong>Pressão manométrica × absoluta.</strong> Um pneu "a 30 psi" está 30 psi
+      <em>acima</em> da atmosférica. Nas equações entra a pressão <strong>absoluta</strong>.</li>
+      <li><strong>Achar que "isotérmica" significa "sem troca de calor".</strong> Não significa.
+      Isotérmica é T constante — e para manter T constante numa expansão o gás precisa
+      <em>receber</em> calor. Quem não troca calor é a <strong>adiabática</strong>.</li>
+      <li><strong>Ler o gráfico errado.</strong> Sempre confira o que está em cada eixo antes de
+      identificar a transformação. p × V com hipérbole é isotérmica; p × V com reta horizontal é
+      isobárica.</li>
+    </ol>
+  </div>
+
+  <div class="box b-prova">
+    <span class="tag">O que mais cai em prova</span>
+    <ul style="margin-bottom:0">
+      <li><strong>Lei geral com conversão de temperatura</strong> — o formato mais frequente,
+      inclusive no ENEM (balões, pneus, panelas de pressão, latas de aerossol).</li>
+      <li><strong>Clapeyron com n = m/MM</strong> — ponte com a Química; muito comum em FUVEST e
+      UNICAMP, às vezes com estequiometria junto.</li>
+      <li><strong>Identificação de transformação por gráfico</strong> — questão rápida e barata,
+      não perca.</li>
+      <li><strong>Situações-limite de segurança</strong> — recipiente rígido aquecido (isovolumétrica):
+      a pressão sobe e o recipiente rompe. Contexto favorito de ENEM.</li>
+      <li><strong>Mergulho e bolhas</strong> — bolha que sobe do fundo: a pressão externa cai e ela
+      se expande (isotérmica, se a temperatura da água for uniforme). Combina gases com hidrostática
+      na mesma questão — exatamente o desenho deste bloco.</li>
+    </ul>
+  </div>
+
+  <h3>4.10 · Vídeos completos — Gases perfeitos</h3>
+  <div class="vids">
+    <a class="vid" href="https://www.youtube.com/watch?v=XQ1EJDTNKpI" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Transformações gasosas e equação geral dos gases — Termologia, Aula 12</span>
+        <span class="ch">Prof. Marcelo Boaro</span>
+        <span class="ds">Cobre exatamente sua última página de caderno: isotérmica, isobárica e
+        isovolumétrica, com os gráficos e a lei geral.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=MBDr003b-Wo" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Equação de Clapeyron e transformações adiabáticas — Termologia, Aula 13</span>
+        <span class="ch">Prof. Marcelo Boaro</span>
+        <span class="ds">Continuação direta: pV = nRT, a constante R e o caso adiabático. Assista
+        depois da Aula 12.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=xeWfKZEFfWo" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Equação geral dos gases perfeitos · Clapeyron — Mãozinha 057</span>
+        <span class="ch">Física Total</span>
+        <span class="ds">Aula independente e bem didática, com exercícios comentados. Boa segunda
+        explicação se a primeira não fixar.</span>
+      </span>
+    </a>
+    <a class="vid" href="https://www.youtube.com/watch?v=kTRKNV6Xhog" target="_blank" rel="noopener">
+      <span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>
+      <span class="tx">
+        <span class="tt">Estudo dos Gases — Aula 07: Equação de Clapeyron</span>
+        <span class="ch">Videoaula completa · playlist de Estudo dos Gases</span>
+        <span class="ds">Teoria e exercícios da equação de Clapeyron, passo a passo. Parte de uma
+        playlist inteira sobre gás ideal.</span>
+      </span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- ============================== REVISÃO ============================== -->
+<section id="revisao">
+<div class="wrap">
+  <div class="sec-head">
+    <span class="sec-num">Fechamento</span>
+    <h2>Revisão final</h2>
+    <p class="sec-lead">Formulário completo, o fio condutor dos quatro assuntos e um checklist de
+    autoavaliação. Se você responder às 20 perguntas sem consultar, o bloco está dominado.</p>
+  </div>
+
+  <h3>O fio condutor</h3>
+  <div class="scheme">                    <span class="a">ΣF⃗ = 0⃗</span>
+                       │
+      ┌────────────────┼────────────────┐
+      │                │                │
+<span class="b">ESTÁTICA</span>          <span class="b">PASCAL</span>          <span class="b">ARQUIMEDES</span>
+fios, polias,     as forças que      o empuxo é só
+trações           entram no ΣF       MAIS uma força
+                  vêm da pressão     do ΣF = 0
+                  transmitida
+                       │                │
+                       └────────┬───────┘
+                                │
+                          pressão em fluidos
+                                │
+                             <span class="b">GASES</span>
+                    agora a pressão é CALCULADA
+                    a partir do estado: pV = nRT</div>
+
+  <h3>Formulário completo</h3>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Estática do ponto material</h4>
+      <ul>
+        <li><span class="f">ΣF⃗ = 0⃗</span> ⟺ <span class="f">ΣF<sub>x</sub> = 0</span> e
+        <span class="f">ΣF<sub>y</sub> = 0</span></li>
+        <li><span class="f">v⃗ = v<sub>x</sub>î + v<sub>y</sub>ĵ</span></li>
+        <li><span class="f">|v⃗| = √(v<sub>x</sub>² + v<sub>y</sub>²)</span></li>
+        <li>Polia fixa: <span class="f">F = P</span> · Polia móvel: <span class="f">F = P/2</span>
+        · n móveis: <span class="f">F = P/2ⁿ</span></li>
+        <li>Plano inclinado: <span class="f">N = P·cos θ</span></li>
+      </ul>
+    </div>
+
+    <div class="card card--red">
+      <h4>Pressão, Stevin e Pascal</h4>
+      <ul>
+        <li><span class="f">p = F/A</span> &nbsp;·&nbsp; 1 Pa = 1 N/m²</li>
+        <li>Stevin: <span class="f">p<sub>B</sub> = p<sub>A</sub> + μ·g·h</span></li>
+        <li>Pascal: <span class="f">Δp<sub>A</sub> = Δp<sub>B</sub></span></li>
+        <li>Prensa: <span class="f">F<sub>A</sub>/A<sub>A</sub> = F<sub>B</sub>/A<sub>B</sub></span></li>
+        <li>Trabalho: <span class="f">W = F·d·cos θ</span> &nbsp;·&nbsp;
+        <span class="f">F<sub>A</sub>d<sub>A</sub> = F<sub>B</sub>d<sub>B</sub></span></li>
+        <li><span class="f">V<sub>m</sub> = F<sub>maior</sub>/F<sub>menor</sub> = A<sub>B</sub>/A<sub>A</sub> = (R<sub>B</sub>/R<sub>A</sub>)² = d<sub>A</sub>/d<sub>B</sub></span></li>
+        <li>Áreas: <span class="f">πr²</span> · <span class="f">b·h</span> · <span class="f">b·h/2</span></li>
+      </ul>
+    </div>
+
+    <div class="card card--green">
+      <h4>Arquimedes</h4>
+      <ul>
+        <li><span class="f">E = μ<sub>fluido</sub> · V<sub>imerso</sub> · g</span></li>
+        <li>Flutuando: <span class="f">V<sub>i</sub>/V = μ<sub>S</sub>/μ<sub>L</sub></span></li>
+        <li>Peso aparente: <span class="f">P<sub>ap</sub> = P − E</span></li>
+        <li><span class="f">P<sub>ap</sub> = P·(μ<sub>S</sub> − μ<sub>L</sub>)/μ<sub>S</sub></span></li>
+        <li><span class="f">μ<sub>C</sub> = μ<sub>L</sub>·P/(P − P<sub>ap</sub>)</span></li>
+        <li>Aceleração: <span class="f">a = ((μ<sub>S</sub> − μ<sub>L</sub>)/μ<sub>S</sub>)·g</span></li>
+        <li>Dois fluidos: <span class="f">E = μ<sub>A</sub>V<sub>A</sub>g + μ<sub>B</sub>V<sub>B</sub>g</span></li>
+      </ul>
+    </div>
+
+    <div class="card card--marker">
+      <h4>Gases perfeitos</h4>
+      <ul>
+        <li>Clapeyron: <span class="f">p·V = n·R·T</span></li>
+        <li>Lei geral: <span class="f">pV/T = p₀V₀/T₀</span></li>
+        <li><span class="f">n = m/MM</span> &nbsp;·&nbsp; <span class="f">N = n·6·10²³</span></li>
+        <li><span class="f">T<sub>K</sub> = θ<sub>°C</sub> + 273</span></li>
+        <li><span class="f">θ<sub>°C</sub>/5 = (θ<sub>°F</sub> − 32)/9</span></li>
+        <li>Isotérmica: <span class="f">pV = p₀V₀</span></li>
+        <li>Isobárica: <span class="f">V/T = V₀/T₀</span></li>
+        <li>Isovolumétrica: <span class="f">p/T = p₀/T₀</span></li>
+        <li>R = 0,082 atm·L/(mol·K) = 8,31 J/(mol·K)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Tabela de conversões — cole isso na parede</h3>
+  <div class="tw"><table>
+    <thead><tr><th>De</th><th>Para</th><th>Multiplique por</th><th>Onde costuma derrubar</th></tr></thead>
+    <tbody>
+      <tr><td>g/cm³</td><td>kg/m³</td><td><span class="f">10³</span></td><td>Empuxo em SI</td></tr>
+      <tr><td>cm³</td><td>m³</td><td><span class="f">10⁻⁶</span></td><td>Esfera oca, cubo em dois líquidos</td></tr>
+      <tr><td>m³</td><td>L</td><td><span class="f">10³</span></td><td>Clapeyron com R = 0,082</td></tr>
+      <tr><td>L</td><td>cm³ (= mL)</td><td><span class="f">10³</span></td><td>Volume deslocado</td></tr>
+      <tr><td>t (tonelada)</td><td>kg</td><td><span class="f">10³</span></td><td>Furgão, submarino</td></tr>
+      <tr><td>cm²</td><td>m²</td><td><span class="f">10⁻⁴</span></td><td>Prensa hidráulica</td></tr>
+      <tr><td>mm²</td><td>m²</td><td><span class="f">10⁻⁶</span></td><td>Freio hidráulico</td></tr>
+      <tr><td>atm</td><td>Pa</td><td><span class="f">≈ 1,0·10⁵</span></td><td>Troca de R</td></tr>
+      <tr><td>°C</td><td>K</td><td><span class="f">+ 273</span> (soma!)</td><td>Todo o capítulo de gases</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Checklist de autoavaliação</h3>
+  <p>Responda de cabeça. Cada item que travar aponta a seção exata para reler.</p>
+  <ol class="check">
+    <li>Qual a diferença entre Cinemática, Dinâmica e Estática?</li>
+    <li>Um corpo em MRU está em equilíbrio? Por quê?</li>
+    <li>Quando posso tratar um corpo como ponto material — e quando não posso?</li>
+    <li>Por que ΣF⃗ = 0⃗ não é a mesma coisa que "soma dos módulos igual a zero"?</li>
+    <li>Quanto vale o módulo de um versor? E ele tem unidade?</li>
+    <li>Como se calcula o módulo de um vetor escrito em versores?</li>
+    <li>No triângulo de forças de um corpo pendurado por dois fios inclinados, o peso é qual lado —
+    e o que isso implica sobre as trações?</li>
+    <li>Qual a diferença entre polia fixa e polia móvel?</li>
+    <li>Por que a tração no slackline é muito maior que o peso da atleta?</li>
+    <li>Enuncie o Princípio de Pascal. Ele fala de pressão ou de <em>variação</em> de pressão?</li>
+    <li>Como Pascal é <strong>deduzido</strong> a partir da Lei de Stevin?</li>
+    <li>A prensa hidráulica multiplica energia? Justifique em uma frase.</li>
+    <li>Se o raio do êmbolo maior dobra, a força transmitida fica quantas vezes maior?</li>
+    <li>Escreva as quatro maneiras equivalentes de calcular a vantagem mecânica.</li>
+    <li>De quais três grandezas o empuxo depende? E de quais ele <em>não</em> depende?</li>
+    <li>Um corpo boia com 30% do volume fora d'água. Qual sua densidade relativa?</li>
+    <li>Por que um navio de aço flutua e um bloco maciço de aço afunda?</li>
+    <li>Como se mede a densidade de um sólido usando só um dinamômetro e um copo d'água?</li>
+    <li>Por que a temperatura precisa estar em kelvin nas leis dos gases?</li>
+    <li>Quando uso Clapeyron e quando uso a lei geral dos gases?</li>
+  </ol>
+
+  <h3>Os sete erros que mais aparecem — visão consolidada</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Erro</th><th>Onde ocorre</th><th>Antídoto</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Somar módulos em vez de componentes</td><td>Estática</td>
+        <td>Sempre projetar em x e y antes de somar</td></tr>
+      <tr><td>2</td><td>Escolher seno/cosseno pelo reflexo</td><td>Estática</td>
+        <td>Desenhar o ângulo e perguntar: "de qual eixo ele parte?"</td></tr>
+      <tr><td>3</td><td>Escrever p<sub>A</sub> = p<sub>B</sub> no lugar de Δp<sub>A</sub> = Δp<sub>B</sub></td>
+        <td>Pascal</td><td>Pascal é sobre <em>variação</em></td></tr>
+      <tr><td>4</td><td>Esquecer o quadrado na razão de raios</td><td>Pascal</td>
+        <td>A área vai com r², não com r</td></tr>
+      <tr><td>5</td><td>Usar V<sub>total</sub> no lugar de V<sub>imerso</sub></td><td>Arquimedes</td>
+        <td>"Volume deslocado = volume imerso"</td></tr>
+      <tr><td>6</td><td>Usar a densidade do corpo no empuxo</td><td>Arquimedes</td>
+        <td>E usa a densidade do <strong>fluido</strong></td></tr>
+      <tr><td>7</td><td>Deixar a temperatura em °C</td><td>Gases</td>
+        <td>Converter para K <strong>antes</strong> de qualquer conta</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="box b-key">
+    <span class="tag">Três frases para levar para a prova</span>
+    <ol style="margin-bottom:0">
+      <li><strong>Equilíbrio é resultante nula</strong> — e isso inclui repouso <em>e</em> velocidade
+      constante.</li>
+      <li><strong>Máquina nenhuma cria energia</strong> — prensa hidráulica e polias trocam força por
+      deslocamento, na proporção exata.</li>
+      <li><strong>O empuxo é o peso do fluido deslocado</strong> — o que manda é o volume
+      <em>imerso</em>, e a densidade é a do <em>fluido</em>.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Sobre este material.</strong> Construído a partir das sete páginas de caderno
+    enviadas e das listas 05 (Princípio de Pascal), 07 (Teorema de Arquimedes) e 08 (Estática do
+    Ponto Material) do Prof. Fábio. Todo acréscimo externo está identificado como
+    <em>"Complemento para melhor compreensão"</em>.</p>
+    <p><strong>Ponto que exige sua conferência:</strong> há uma divergência entre suas duas páginas
+    de anotação quanto ao vetor <span class="f">b⃗</span> — a expressão escrita não fecha com o
+    módulo <span class="f">3√2</span> anotado ao lado. A leitura mais provável é
+    <span class="f">b⃗ = −3î − 3ĵ</span>. Detalhes na seção 1.4.</p>
+    <p><strong>Vídeos.</strong> Todos os links apontam diretamente para o vídeo indicado (nunca para
+    busca ou para o canal) e foram conferidos em índices públicos na data de montagem deste site.
+    Conteúdo hospedado no YouTube pode ser removido ou tornado privado pelo autor a qualquer
+    momento — se algum link falhar, procure o título exato no canal correspondente.</p>
+    <p style="margin-bottom:0;font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);
+    letter-spacing:.04em">Física · 2ª série do Ensino Médio · Hidrostática, Estática e Estudo dos
+    Gases &nbsp;·&nbsp; use Ctrl+P para gerar uma versão impressa otimizada</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  var bar   = document.getElementById('progress');
+  var top   = document.getElementById('totop');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var tick  = false;
+
+  function update(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var y   = window.scrollY || doc.scrollTop;
+
+    bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    top.classList.toggle('on', y > 600);
+
+    var current = -1;
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i] && secs[i].getBoundingClientRect().top <= 140) current = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('active', i === current); });
+    tick = false;
+  }
+
+  window.addEventListener('scroll', function(){
+    if (!tick){ window.requestAnimationFrame(update); tick = true; }
+  }, {passive:true});
+  window.addEventListener('resize', update);
+
+  top.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>
